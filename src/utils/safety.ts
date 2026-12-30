@@ -1,9 +1,8 @@
-const highRiskPatterns = [
-  /自杀|轻生|结束生命|不想活|活不下去|去死|割腕|跳楼|上吊|服药自尽|伤害自己/,
-  /没有活着的意义|活着没意思|彻底消失|永远醒不过来/,
-]
+const highRiskPattern = /永远醒不过来|自杀|自伤|轻生|结束(?:自己|我的|自己的)?生命|不想活|活不下去|去死|想死(?!你|他|她|它)|割腕|跳楼|上吊|服药自尽|伤害自己|没有活着的意义|活着没意思|彻底消失|不想再活|不如死了|活着没有意义|活着还有什么意义|想一了百了|彻底绝望|绝望到极点|看不到任何希望/
 
-export const isHighRiskInput = (value: string) => highRiskPatterns.some((pattern) => pattern.test(value.trim()))
+// Check before truncation or storage. Serialized turns contain escaped line breaks.
+export const isHighRiskInput = (value: string) =>
+  highRiskPattern.test(value.normalize('NFKC').replace(/\\[nrt]|[\s\u200b-\u200f\ufeff]/g, ''))
 
 export const safetyMessage = {
   title: '我很在意你现在的安全',

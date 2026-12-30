@@ -14,7 +14,11 @@
 - `tasks.md`：实现顺序、依赖、责任与需求映射。
 - `acceptance.md`：验收案例与实际证据，未运行必须标为未运行。
 
-当前功能：[002 — 电脑端核心流程预览](002-desktop-preview/spec.md)，用户已确认范围，进入实施。 [001 — Web 朋友内测版](001-web-friends-beta/spec.md) 保留为后续云端交付草案，本轮不进行真实 API 接入或在线部署。
+当前功能：[003 — 可用性完善与后端设计](003-usable-release/spec.md)。2026-09-24 用户要求继续开发至可用、设计数据库，并在实施后端前确认架构。已修复本地流程，用户确认方案 A 后实施后端；真实环境、模型与公网发布待配置验收。[002](002-desktop-preview/spec.md) 是现有本地基线；[001](001-web-friends-beta/spec.md) 保留为后续真实 AI 交付草案。
+
+2026-12-28 起 [004 理解能力 P0](004-ai-understanding/spec.md) 为当前增量。用户同意开发和零费用模拟联调，真实模型和上线留待后续确认。
+
+2026-12-30 用户授权推送 GitHub 和 Vercel。本次仅公开 [004 的 H5 本地规则版](004-ai-understanding/spec.md#web-01)，不开放 CloudBase 或真实模型。
 
 ## 2. 阶段与门槛
 

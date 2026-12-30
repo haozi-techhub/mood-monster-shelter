@@ -93,3 +93,22 @@
   .d-share-controls{gap:16PX}.d-share-controls h1{font-size:28PX}.d-poster-preview{gap:8PX;padding-top:20PX;padding-bottom:20PX}.d-poster-preview>img{width:110PX;height:110PX}.d-poster-preview>h2,.d-poster-preview>h3{font-size:20PX}.d-poster-lines{gap:7PX}.d-poster-lines>p{font-size:12PX}.d-poster-preview>footer{padding-top:8PX}.desk-app .d-template{padding:9PX 14PX;min-height:46PX}
 }
 @media(prefers-reduced-motion:reduce){.desk-app *{animation:none!important;transition:none!important}}
+
+// Keep desktop controls and source labels in CSS pixels, independent of Taro's mobile scale.
+.desk-app {
+  .cloud-settings { font-size: 14PX; gap: 12PX; }
+  .cloud-settings input, .cloud-settings [type=password] {
+    min-height: 44PX; padding: 10PX 14PX; font: inherit; border-radius: 12PX;
+  }
+  .cloud-consent { text-align: left; min-height: 44PX; }
+  .cloud-consent[aria-checked=true] { color: var(--d-action); }
+  .cloud-turn-notice { font-size: 14PX; padding: 16PX; margin: 12PX 0; }
+  .cloud-response-source { font-size: 12PX; }
+  .d-profile-grid { grid-template-rows: minmax(0, 1fr); }
+  .d-profile-settings { max-height: 100%; overflow-y: auto; }
+}
+
+@media (max-height: 699PX) {
+  .desk-app .d-main { overflow-y: auto; }
+  .desk-app .d-main > * { min-height: 576PX; }
+}

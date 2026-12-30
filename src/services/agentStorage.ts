@@ -1,6 +1,6 @@
-import Taro from '@tarojs/taro'
+import { localStore } from './localStorage'
 
-import { defaultMonster, findMonsterBySlug } from '../data/monsters'
+import { monsters } from '../data/monsters'
 import type {
   AgentConsent,
   AgentRecordDetail,
@@ -23,6 +23,7 @@ import {
   getSummariesInRange,
   isShareDraftExpired,
   normalizeAgentSession,
+  normalizeAgentConsent,
   normalizeMemorySummary,
   normalizeShareDraft,
   shouldPersistAgentSession,
@@ -35,13 +36,16 @@ const SUMMARIES_KEY = 'mms:agent-memory:v1'
 const ACTIVE_KEY = 'mms:agent-active:v1'
 const SHARE_DRAFTS_KEY = 'mms:agent-share-drafts:v1'
 
-const read = <T>(key: string, fallback: T): T => {
-  try { return Taro.getStorageSync<T>(key) || fallback } catch { return fallback }
+// Invalidate already-open pages when the user clears data, even if consent stays on.
+let memoryGeneration = 0
+const sessionGenerations = new Map<string, number>()
+const withCurrentConsent = (value: AgentSession): AgentSession => {
+  if (!sessionGenerations.has(value.id)) sessionGenerations.set(value.id, memoryGeneration)
+  return normalizeAgentSession({ ...value, memoryEnabled: value.memoryEnabled && getAgentConsent()?.granted === true && sessionGenerations.get(value.id) === memoryGeneration })
 }
 
-const write = <T>(key: string, value: T) => {
-  try { Taro.setStorageSync(key, value) } catch { /* storage quota fallback: current UI remains usable */ }
-}
+const read = localStore.read
+const write = localStore.write
 
 const readSessions = () => {
   const value = read<unknown>(SESSIONS_KEY, [])
@@ -65,31 +69,28 @@ const readShareDraftMap = () => {
   }, {})
 }
 
-export const getAgentConsent = (): AgentConsent | null => read<AgentConsent | null>(CONSENT_KEY, null)
+export const getAgentConsent = (): AgentConsent | null => normalizeAgentConsent(read<unknown>(CONSENT_KEY, null))
 
 export const setAgentConsent = (granted: boolean): AgentConsent => {
   const consent: AgentConsent = { version: 1, granted, decidedAt: Date.now() }
   write(CONSENT_KEY, consent)
   if (!granted) {
-    write(SESSIONS_KEY, [])
-    write(SUMMARIES_KEY, [])
-    write(ACTIVE_KEY, '')
-    write(SHARE_DRAFTS_KEY, {})
+    clearAgentData(true)
   }
   return consent
 }
 
-export const createMemorySummary = (sessionValue: AgentSession, helpfulness: 0 | 1 | 2 | 3 = 2): MemorySummary => {
+export const createMemorySummary = (sessionValue: AgentSession, helpfulness: 0 | 1 | 2 | 3 = 0): MemorySummary => {
   const session = normalizeAgentSession(sessionValue)
-  const monster = findMonsterBySlug(session.monsterSlug)
+  const monster = monsters.find(m => m.slug === session.monsterSlug)
   return {
     sessionId: session.id,
     completedAt: session.completedAt || Date.now(),
-    monsterSlug: monster.slug,
-    monsterType: monster.monsterType,
+    monsterSlug: monster?.slug || '',
+    monsterType: monster?.monsterType || '未匹配',
     goalCategory: categorizeGoal(session.slots.targetOutcome),
     blockerCategory: categorizeBlocker(session.slots.primaryBlocker),
-    energyLevel: session.slots.energyLevel || 'low',
+    energyLevel: session.slots.energyLevel || 'unknown',
     actionType: session.task?.kind || 'action',
     plannedSeconds: session.task?.durationSeconds || 300,
     outcome: session.outcome || 'abandoned',
@@ -159,7 +160,7 @@ export const purgeExpiredAgentData = (now = Date.now()) => {
 }
 
 export const saveAgentSession = (sessionValue: AgentSession) => {
-  const session = normalizeAgentSession(sessionValue)
+  const session = withCurrentConsent(sessionValue)
   const sessions = purgeExpiredAgentData().sessions
   if (!shouldPersistAgentSession(session)) {
     write(SESSIONS_KEY, sessions.filter((item) => item.id !== session.id))
@@ -172,17 +173,17 @@ export const saveAgentSession = (sessionValue: AgentSession) => {
   return session
 }
 
-export const getAgentSessions = () => purgeExpiredAgentData().sessions
+export const getAgentSessions = () => getAgentConsent()?.granted ? purgeExpiredAgentData().sessions : []
 
 export const getActiveAgentSession = (): AgentSession | null => {
   const activeId = read<string>(ACTIVE_KEY, '')
   if (!activeId) return null
   const session = getAgentSessions().find((item) => item.id === activeId)
   if (!session || ['completed', 'abandoned', 'safety_handoff'].includes(session.phase)) return null
-  return session
+  return withCurrentConsent(session)
 }
 
-export const getMemorySummaries = (): MemorySummary[] => purgeExpiredAgentData().summaries
+export const getMemorySummaries = (): MemorySummary[] => getAgentConsent()?.granted ? purgeExpiredAgentData().summaries : []
 
 export const getRelevantMemory = (monsterSlug?: string): MemorySummary[] => {
   const summaries = getMemorySummaries()
@@ -193,9 +194,9 @@ export const getRelevantMemory = (monsterSlug?: string): MemorySummary[] => {
 export const finishAgentSession = (
   sessionValue: AgentSession,
   outcome: SessionOutcome,
-  helpfulness: 0 | 1 | 2 | 3 = 2,
+  helpfulness: 0 | 1 | 2 | 3 = 0,
 ) => {
-  const session = normalizeAgentSession(sessionValue)
+  const session = withCurrentConsent(sessionValue)
   const completed: AgentSession = {
     ...session,
     phase: outcome === 'safety' ? 'safety_handoff' : outcome === 'abandoned' ? 'abandoned' : 'completed',
@@ -214,11 +215,12 @@ export const finishAgentSession = (
   } else {
     write(SESSIONS_KEY, sessions.filter((item) => item.id !== completed.id))
   }
-  write(ACTIVE_KEY, '')
+  if (read<string>(ACTIVE_KEY, '') === completed.id) write(ACTIVE_KEY, '')
   return completed
 }
 
 export const getAgentRecordDetail = (sessionId: string, now = Date.now()): AgentRecordDetail | null => {
+  if (getAgentConsent()?.granted !== true) return null
   const { sessions, summaries } = purgeExpiredAgentData(now)
   const session = sessions.find((item) => item.id === sessionId)
   const storedSummary = summaries.find((item) => item.sessionId === sessionId)
@@ -233,15 +235,29 @@ export const getCurrentWeekSummaries = (now = Date.now()): MemorySummary[] => {
 
 export const getWeeklyAgentStats = (now = Date.now()): WeeklyAgentStats => buildWeeklyAgentStats(getMemorySummaries(), now)
 
-export const clearAgentData = (preserveConsent = true) => {
-  write(SESSIONS_KEY, [])
-  write(SUMMARIES_KEY, [])
-  write(ACTIVE_KEY, '')
-  write(SHARE_DRAFTS_KEY, {})
-  if (!preserveConsent) Taro.removeStorageSync(CONSENT_KEY)
+export const clearAgentData = (preserveConsent = true): boolean => {
+  for (const session of readSessions()) {
+    if (!sessionGenerations.has(session.id)) sessionGenerations.set(session.id, memoryGeneration)
+  }
+  memoryGeneration += 1
+  return localStore.removeMany([
+    SESSIONS_KEY, SUMMARIES_KEY, ACTIVE_KEY, SHARE_DRAFTS_KEY,
+    ...(!preserveConsent ? [CONSENT_KEY] : []),
+  ])
 }
 
 export const getAgentStats = () => {
   const stats = calculateAgentStats(getMemorySummaries())
-  return { ...stats, dominantMonster: stats.dominantMonster || defaultMonster.slug }
+  return stats
+}
+
+
+// Rating is voluntary. Never re-create a cleared record or count the completion twice.
+export const rateAgentSession = (value: AgentSession, helpfulness: 1 | 2 | 3) => {
+  const session = withCurrentConsent(value)
+  if (session.phase !== 'completed' || !shouldPersistMemorySummary(session)) return
+  const summaries = readSummaries()
+  if (summaries.some(item => item.sessionId === session.id)) {
+    write(SUMMARIES_KEY, summaries.map(item => item.sessionId === session.id ? { ...item, helpfulness, ratedByUser:true } : item))
+  }
 }

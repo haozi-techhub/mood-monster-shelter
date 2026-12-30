@@ -1,0 +1,43 @@
+{
+  "kind": "real browser + loopback HTTP + simulated provider and memory database",
+  "secondTurn": {
+    "url": "http://127.0.0.1:10086/#/pages/agent/index",
+    "text": "行动收容室\n不用一下子做到最好。\n\n仅本次陪伴 · 离开页面后不保留对话\n\n收容员说\n4 条对话\n\n这份在意被看见了，我们慢慢来。\n挡在起点前面的东西，更像下面哪一种？\n\n接口联调模拟回应 · 非真实 AI\n上一条\n4 / 4\n下一条\n1 · 表达状态\n2 · 一小步行动\n3 · 留下反馈\n再给下一步一点线索\n\n选一个贴近你的答案，也可以用自己的话说。\n\n怕做不好\n不知道从哪开始\n太累没电\n总被别的事打断\n回复收容员\n直接给我方案\n继续 →",
+    "mode": "接口模拟 · 非真实 AI",
+    "storedKeys": [
+      "mms:agent-active:v1",
+      "mms:agent-consent:v1",
+      "mms:agent-share-drafts:v1",
+      "mms:agent-events:v1",
+      "mms:agent-memory:v1",
+      "mms:agent-sessions:v1"
+    ],
+    "consent": {
+      "data": {
+        "version": 1,
+        "granted": false,
+        "decidedAt": 1790219490296
+      }
+    }
+  },
+  "offline": {
+    "failed": {
+      "error": "网络未能连接，输入还在，可以使用基础模式继续。\n重新尝试云端\n基础模式继续",
+      "conversation": "你刚才说\n5 条对话\n\n直接给我方案\n\n上一条\n5 / 5\n下一条"
+    },
+    "recovered": {
+      "error": null,
+      "conversation": "收容员说\n6 条对话\n\n我捕获到的是「暴躁浣熊怪」。它现在更需要先被照顾，不急着逼你冲刺。\n\n本地规则回应\n上一条\n6 / 6\n下一条",
+      "task": "先把电量接回来一点"
+    }
+  },
+  "completion": {
+    "completed": "照顾好自己，也是一小步\n\n做完这一个照顾动作，并感觉自己比刚才多了一点选择。\n\n未保存对话或长期记录；分享草稿仅暂存 30 分钟。\n\n生成出院证明 ↗\n再收容一只\n回到收容室",
+    "shareButton": true
+  },
+  "exit": {
+    "url": "http://127.0.0.1:10086/#/pages/profile/index",
+    "mode": "本地规则 · 未调用 AI",
+    "settings": "云端回应\n行动与计时仍由本地规则决定。云端模型只帮助收容员把话说得更贴近你。\n查看云端使用说明\n已退出云端，后续使用本地规则。"
+  }
+}

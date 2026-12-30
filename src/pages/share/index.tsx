@@ -6,13 +6,15 @@ import { Decorations } from '../../components/Decorations'
 import { PageHeader } from '../../components/PageHeader'
 import { findMonsterBySlug } from '../../data/monsters'
 import { getShareDraft } from '../../services/agentStorage'
-import { buildSharePosterContent, type ShareTemplate } from '../../services/sharePoster'
+import { buildSharePosterContent, posterImageRect, type ShareTemplate } from '../../services/sharePoster'
 import { getLatestAnalysis } from '../../services/storage'
 import { isWebPreview } from '../../utils/runtime'
 import './index.less'
 import { useDesktop } from '../../utils/useDesktop'
 
 const DesktopShare: typeof import('../../desktop/Share').DesktopShare | null = process.env.TARO_ENV === 'h5' ? require('../../desktop/Share').DesktopShare : null
+const downloadWebPoster: typeof import('../../services/webPoster').downloadWebPoster | null =
+  process.env.TARO_ENV === 'h5' ? require('../../services/webPoster').downloadWebPoster : null
 
 type PosterCanvasContext = ReturnType<typeof Taro.createCanvasContext>
 
@@ -116,7 +118,8 @@ export default function SharePage() {
     ctx.setFontSize(18)
     ctx.fillText(poster.stamp, 538, 74)
     ctx.restore()
-    ctx.drawImage(imageInfo.path, 190, 108, 270, 270)
+    const rect = posterImageRect(imageInfo.width, imageInfo.height, 108)
+    ctx.drawImage(imageInfo.path, rect.x, rect.y, rect.width, rect.height)
     ctx.setFillStyle(poster.accent)
     ctx.setFontSize(42)
     ctx.fillText(poster.monsterName, 325, 426)
@@ -145,10 +148,22 @@ export default function SharePage() {
 
   const savePoster = async () => {
     Taro.showLoading({ title: '正在装裱卡片' })
+    if (downloadWebPoster) {
+      try {
+        await downloadWebPoster(getCurrentContent())
+        Taro.showToast({ title: '已发起图片下载', icon: 'success' })
+      } catch {
+        Taro.showToast({ title: '下载失败，请重试或截图留念', icon: 'none' })
+      } finally {
+        Taro.hideLoading()
+      }
+      return
+    }
+
     try {
       const file = await renderCanvas()
       await Taro.saveImageToPhotosAlbum({ filePath: file.tempFilePath })
-      Taro.showToast({ title: isWebPreview ? '已发起图片下载' : '图片已保存', icon: 'success' })
+      Taro.showToast({ title: '图片已保存', icon: 'success' })
     } catch {
       try {
         const file = await renderCanvas()
@@ -209,7 +224,7 @@ export default function SharePage() {
           : <Button className='secondary-button' openType='share'>分享给朋友</Button>}
       </View>
 
-      <Canvas className='poster-canvas' canvasId='sharePoster' />
+      {!isWebPreview && <Canvas className='poster-canvas' canvasId='sharePoster' />}
     </View>
   )
 }

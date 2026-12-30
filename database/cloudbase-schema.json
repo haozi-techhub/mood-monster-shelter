@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "timestampFormat": "UTC Unix milliseconds (number)",
+  "collections": [
+    {
+      "name": "beta_invites",
+      "clientPermissions": {
+        "read": false,
+        "write": false
+      },
+      "primaryKey": "_id",
+      "indexes": [
+        {
+          "fields": [
+            "status",
+            "expiresAt"
+          ],
+          "unique": false
+        },
+        {
+          "fields": [
+            "status",
+            "revokedAt"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "beta_access_sessions",
+      "clientPermissions": {
+        "read": false,
+        "write": false
+      },
+      "primaryKey": "_id",
+      "indexes": [
+        {
+          "fields": [
+            "inviteId",
+            "status"
+          ],
+          "unique": false
+        },
+        {
+          "fields": [
+            "expiresAt"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "quota_windows",
+      "clientPermissions": {
+        "read": false,
+        "write": false
+      },
+      "primaryKey": "_id",
+      "indexes": [
+        {
+          "fields": [
+            "expiresAt"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "model_requests",
+      "clientPermissions": {
+        "read": false,
+        "write": false
+      },
+      "primaryKey": "_id",
+      "indexes": [
+        {
+          "fields": [
+            "expiresAt"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "model_attempts",
+      "clientPermissions": {
+        "read": false,
+        "write": false
+      },
+      "primaryKey": "_id",
+      "indexes": [
+        {
+          "fields": [
+            "requestId",
+            "attemptNo"
+          ],
+          "unique": false
+        },
+        {
+          "fields": [
+            "expiresAt"
+          ],
+          "unique": false
+        }
+      ]
+    }
+  ]
+}

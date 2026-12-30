@@ -1,0 +1,18 @@
+{
+  "test": "loopback stub disconnected after the first simulated answer; isolated storage; reload and continue locally",
+  "before": {
+    "staleQuestion": false,
+    "oldInput": true,
+    "cloudAttempts": 0,
+    "choices": [
+      "基础模式继续"
+    ]
+  },
+  "after": {
+    "userTurnCount": 2,
+    "sameTarget": true,
+    "source": "local",
+    "phase": "clarifying",
+    "cloudAttempts": 0
+  }
+}

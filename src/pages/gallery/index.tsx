@@ -6,7 +6,7 @@ import shelterGuide from '../../assets/monsters/shelter-guide.png'
 import { Decorations } from '../../components/Decorations'
 import { PageHeader } from '../../components/PageHeader'
 import { TabPageLayout } from '../../components/TabPageLayout'
-import { findMonsterBySlug, monsters } from '../../data/monsters'
+import { recordIdentity, findMonsterBySlug, monsters } from '../../data/monsters'
 import { getMemorySummaries, getWeeklyAgentStats } from '../../services/agentStorage'
 import { getGalleryRecords, saveLatestAnalysis, type GalleryRecord } from '../../services/storage'
 import type { MemorySummary, WeeklyAgentStats } from '../../types/agent'
@@ -86,7 +86,7 @@ export default function GalleryPage() {
         <View className='gallery-actions glass-card'>
           <View className='gallery-actions__heading'><Text>最近行动档案</Text><Text>{actions.length} 次 Agent 会话</Text></View>
           {actions.slice(0, 3).map((action) => {
-            const actionMonster = findMonsterBySlug(action.monsterSlug)
+            const actionMonster = recordIdentity(action.monsterSlug)
             return (
               <Button
                 key={action.sessionId}

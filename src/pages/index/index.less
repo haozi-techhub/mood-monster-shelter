@@ -50,7 +50,7 @@
 .home-hero {
   position: relative;
   z-index: 2;
-  min-height: 510px;
+  min-height: 524px;
   padding: 10px 0 0 10px;
 }
 
@@ -151,6 +151,7 @@
   width: 100%;
   padding: 20px 26px;
   margin: -8px 0 18px;
+  line-height: 1.45;
   text-align: left;
   background: linear-gradient(110deg, rgba(223, 255, 244, 0.88), rgba(228, 211, 255, 0.88));
 }
@@ -399,11 +400,6 @@
   border-color: rgba(183, 92, 105, 0.22);
 }
 
-.safety-card__icon {
-  color: #bd7281;
-  font-size: 54px;
-}
-
 .safety-card__title {
   font-size: 34px;
   font-weight: 850;
@@ -485,12 +481,15 @@
 }
 
 .home-page--narrow .quick-inputs {
-  margin-right: -20px;
-  padding-right: 20px;
+  justify-content: space-between;
+}
+
+.home-page--narrow .quick-chip {
+  padding: 0 7px;
 }
 
 .home-page--compact .home-hero {
-  min-height: 450px;
+  min-height: 490px;
   padding-top: 10px;
 }
 
@@ -509,7 +508,7 @@
 }
 
 .home-page--compact .home-guide-wrap {
-  top: 102px;
+  top: 120px;
   width: 350px;
   height: 350px;
 }
@@ -521,7 +520,7 @@
 
 .home-page--compact .guide-speech {
   bottom: 48px;
-  left: -280px;
+  left: -260px;
   min-width: 266px;
   padding: 17px 22px 18px;
 }

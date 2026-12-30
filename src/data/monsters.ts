@@ -1,3 +1,4 @@
+import shelterGuide from '../assets/monsters/shelter-guide.png'
 import anxietySpinner from '../assets/monsters/anxiety-spinner.png'
 import busyHamster from '../assets/monsters/busy-hamster.png'
 import collectorSquirrel from '../assets/monsters/collector-squirrel.png'
@@ -76,7 +77,7 @@ export const monsters: MonsterProfile[] = [
     excuseCrush: '发光不等于永动，低电量时完成收尾比继续硬撑更可靠。',
     doNotFeed: '别再新增一个“顺手做掉”的任务。',
     microAction: '关掉一个输入源，只收尾眼前最小的一件事。',
-    image: overtimeJellyfish, accent: '#81d7ef', keywords: ['加班', '累', '硬撑', '坚持', '过载', '疲惫', '没电'],
+    image: overtimeJellyfish, accent: '#81d7ef', keywords: ['加班', '累', '硬撑', '坚持', '过载', '疲惫', '没电', '不想干活', '提不起劲'],
     cardText: { title: '今日心情怪兽', subtitle: '加班水母怪', line: '低电量也值得被温柔关机' },
   },
   {
@@ -87,7 +88,7 @@ export const monsters: MonsterProfile[] = [
     whatItProtects: '它试图替你把过量输入挡在门外。',
     excuseCrush: '先降噪，不必在大脑最拥挤的时候解决所有关系。',
     doNotFeed: '暂停无意义的消息刷新和情绪对线。',
-    microAction: '静音一个群聊，离开屏幕站三分钟。',
+    microAction: '把一个群聊静音，离开屏幕，看远处三十秒。',
     image: irritableRaccoon, accent: '#ffb8a6', keywords: ['烦', '暴躁', '生气', '别烦', '吵', '易怒'],
     cardText: { title: '今日心情怪兽', subtitle: '暴躁浣熊怪', line: '先给世界按三分钟静音' },
   },
@@ -99,7 +100,7 @@ export const monsters: MonsterProfile[] = [
     whatItProtects: '它想避免选错，可也暂时挡住了任何微小进展。',
     excuseCrush: '这一步不用通往完美终点，只需要离开原地一厘米。',
     doNotFeed: '先别制作一张覆盖未来三年的路线图。',
-    microAction: '从所有选项里圈出一个今天能做五分钟的动作。',
+    microAction: '从眼前的选项里圈出最容易开始的一个。',
     image: stuckPenguin, accent: '#9ac9ff', keywords: ['迷茫', '不知道', '动不了', '从哪开始', '选择', '方向'],
     cardText: { title: '今日心情怪兽', subtitle: '原地企鹅怪', line: '不选终点，只选下一步' },
   },
@@ -123,7 +124,7 @@ export const monsters: MonsterProfile[] = [
     whatItProtects: '它让你保持“我很努力”的安全感，避开真正重要的难题。',
     excuseCrush: '不是完全没时间，是完整时间块迟迟没有出现。',
     doNotFeed: '别先整理工具、清空邮箱、重做待办系统。',
-    microAction: '给关键任务一个八分钟倒计时，只推进一步。',
+    microAction: '写下最重要的一件事，划掉一个可以稍后再做的干扰项。',
     image: busyHamster, accent: '#f4c18c', keywords: ['没时间', '很忙', '忙了一天', '没进展', '事情好多', '排不开'],
     cardText: { title: '今日借口怪兽', subtitle: '伪忙碌仓鼠怪', line: '抓住八分钟，不等完整下午' },
   },
@@ -147,8 +148,8 @@ export const monsters: MonsterProfile[] = [
     whatItProtects: '它让你暂时不用面对启动时那一点不舒服。',
     excuseCrush: '明天的你没有多一双手，只会多收到一份延期包裹。',
     doNotFeed: '不要再写“明早开始”的豪华计划。',
-    microAction: '现在做一分钟：打开文件、摆好材料或写下第一词。',
-    image: tomorrowPigeon, accent: '#a8c9e9', keywords: ['明天', '下次', '改天', '以后', '再说', '拖到'],
+    microAction: '打开文件、摆好材料或写下第一个词，挑一件就好。',
+    image: tomorrowPigeon, accent: '#a8c9e9', keywords: ['明天', '下次', '改天', '以后', '再说', '拖到', '拖延', '一直在拖'],
     cardText: { title: '今日借口怪兽', subtitle: '明日鸽子怪', line: '别寄给明天，今天拆一角' },
   },
   {
@@ -183,7 +184,7 @@ export const monsters: MonsterProfile[] = [
     whatItProtects: '它想把你留在轻松、有趣、不会失败的新鲜阶段。',
     excuseCrush: '兴趣负责点火，流程才负责把小锅烧开。',
     doNotFeed: '别急着换一套新工具或新目标。',
-    microAction: '把任务缩成一个无需热情也能完成的五分钟动作。',
+    microAction: '写下一个没什么热情也能完成的动作，先做开头。',
     image: threeMinuteFox, accent: '#ffb27f', keywords: ['没兴趣', '三分钟热度', '坚持不了', '放弃', '新鲜感', '又换'],
     cardText: { title: '今日借口怪兽', subtitle: '三分钟热度狐狸怪', line: '热情下班，流程接班' },
   },
@@ -195,7 +196,7 @@ export const monsters: MonsterProfile[] = [
     whatItProtects: '它想提前排除所有风险，免得你走错任何一步。',
     excuseCrush: '今天不解决全部焦虑，只给最小问题一个出口。',
     doNotFeed: '别继续把所有可能性一次性列满。',
-    microAction: '写下最担心的一件事，再写一个五分钟内能做的动作。',
+    microAction: '写下最担心的一件事，再写一个现在就能做的小动作。',
     image: anxietySpinner, accent: '#bf9df4', keywords: ['焦虑', '好慌', '慌', '动不了', '担心', '压力', '转圈'],
     cardText: { title: '今日混合怪兽', subtitle: '焦虑转圈怪', line: '只处理眼前最小的问题' },
   },
@@ -207,7 +208,7 @@ export const monsters: MonsterProfile[] = [
     whatItProtects: '它想让你通过想清楚来避开失误和失控。',
     excuseCrush: '分析已经够用了，下一条证据需要从行动里拿。',
     doNotFeed: '暂停新增框架、表格和复盘维度。',
-    microAction: '设五分钟计时器，做一个能产生真实反馈的动作。',
+    microAction: '选一个可以马上验证的想法，记下试过之后的结果。',
     image: reviewHammer, accent: '#ffd27f', keywords: ['复盘', '想清楚', '分析', '再想想', '纠结', '框架'],
     cardText: { title: '今日混合怪兽', subtitle: '复盘锤子怪', line: '暂停分析，先行动五分钟' },
   },
@@ -247,3 +248,7 @@ export const featuredMonsters = [
 ]
 
 export const findMonsterBySlug = (slug?: string) => monsters.find((monster) => monster.slug === slug) ?? defaultMonster
+
+// An action can be completed without a supported capture. Do not invent one in history.
+export const recordIdentity = (slug?: string) =>
+  monsters.find(m => m.slug === slug) || { shortName:'自主行动', monsterName:'自主行动', monsterType:'收容员', image:shelterGuide }

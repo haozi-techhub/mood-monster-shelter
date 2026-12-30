@@ -1,0 +1,42 @@
+.agent-choices, .agent-editor {
+  display:flex; flex-direction:column; gap:12px; color:#5c4872; font-size:26px; width:100%;
+}
+.agent-editor { box-sizing:border-box; background:#ffffffdf; border-radius:28px; padding:26px; gap:20px; }
+.agent-editor textarea, .agent-editor [data-d-textarea] { box-sizing:border-box; width:100%; min-height:150px; padding:16px; font:inherit; color:#41324f; background:#faf7ff; border:1px solid #d8c7e8; border-radius:16px; }
+.agent-editor button, .agent-editor [data-d-button] { width:100%; margin:0; }
+.agent-choice-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; }
+.agent-choice-row button, .agent-choice-row [data-d-button], .agent-choice-row taro-button-core {
+  width:auto; margin:0; min-height:58px; padding:0 6px; background:transparent; color:#654291;
+  font-size:24px; line-height:58px; white-space:nowrap; border:none; border-radius:14px;
+  &::after { border:none; }
+  &.choice-other, &.choice-active { padding:0 12px; background:#f3edfb; }
+  &.choice-active { background:#684599; color:white; }
+}
+.agent-page .agent-choice-row button, .agent-page .agent-choice-row [data-d-button], .agent-page .agent-choice-row taro-button-core {
+  min-height: 72px; line-height: 1.4; padding: 8px 6px;
+}
+.agent-page .agent-choice-row .choice-other, .agent-page .agent-choice-row .choice-active { padding: 8px 12px; }
+.agent-page .agent-task-card__links button, .agent-page .agent-task-card__links taro-button-core {
+  min-height:72px; min-width:110px; display:flex; align-items:center; justify-content:center;
+}
+.agent-page .agent-task-card__title { overflow-wrap:anywhere; }
+.desk-app {
+  .agent-editor { padding:0; gap:18PX; font-size:15PX; }
+  .agent-editor textarea, .agent-editor [data-d-textarea] { min-height:120PX; }
+  .agent-choices { font-size:13PX; gap:5PX; }
+  .agent-choice-row { gap:4PX; }
+  .agent-choice-row [data-d-button] {
+    min-height:31PX; padding:3PX 6PX; font-size:13PX; line-height:1.5; border-radius:9PX; color:var(--d-action);
+    &.choice-other, &.choice-active { padding:4PX 12PX; background:#f3edfb; }
+    &.choice-active { background:var(--d-action); color:white; }
+  }
+  .agent-choice-row [data-d-button]:hover { background:#ede3fb; color:#46236e; }
+  .d-agent-action { overflow-y:auto; justify-content:safe center; }
+  .d-agent-action > * { flex-shrink:0; }
+  .d-agent-action:has(.agent-choices) { gap:11PX; }
+  .d-task-title { overflow-wrap:anywhere; }
+}
+@media (max-height:780px) {
+  .desk-app .d-agent-action:has(.agent-choices) { gap:7PX; }
+  .desk-app .d-completed:has(.agent-choices) > img { width:90PX; height:90PX; }
+}

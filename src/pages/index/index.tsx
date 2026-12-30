@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from 'react'
 import shelterGuide from '../../assets/monsters/shelter-guide.png'
 import { BrandLockup } from '../../components/BrandLockup'
 import { Decorations } from '../../components/Decorations'
+import { PageHeader } from '../../components/PageHeader'
 import { MonsterMiniCard } from '../../components/MonsterMiniCard'
 import { TabPageLayout } from '../../components/TabPageLayout'
 import { featuredMonsters } from '../../data/monsters'
@@ -94,16 +95,27 @@ export default function IndexPage() {
       return
     }
     if (isHighRiskInput(value)) {
+      setInputText('')
       setShowSafety(true)
       return
     }
-    if (isWebPreview) {
-      setAgentEntry(value)
-      Taro.navigateTo({ url: '/pages/agent/index' })
-    } else Taro.navigateTo({ url: `/pages/agent/index?text=${encodeURIComponent(value)}` })
+    setAgentEntry(value)
+    Taro.navigateTo({ url: '/pages/agent/index' })
   }
 
   if (desktop && DesktopHome) return <DesktopHome value={inputText} onChange={setInputText} onStart={startCapture} activeSession={activeSession} safety={showSafety} onDismissSafety={() => setShowSafety(false)} />
+
+  if (showSafety) return (
+    <TabPageLayout key='safety' active='home'>
+      <PageHeader title='安全回应' showBack={false} showShare={false} />
+      <View className='safety-card glass-card' role='alert'>
+        <Text className='safety-card__title'>{safetyMessage.title}</Text>
+        <Text className='safety-card__body'>{safetyMessage.body}</Text>
+        <View className='safety-card__action'>{safetyMessage.action}</View>
+        <Button className='secondary-button' onClick={() => setShowSafety(false)}>我知道了</Button>
+      </View>
+    </TabPageLayout>
+  )
 
   return (
     <TabPageLayout active='home' className={`home-page ${viewport.className}`} style={viewport.style}>
@@ -141,15 +153,6 @@ export default function IndexPage() {
         </Button>
       )}
 
-      {showSafety ? (
-        <View className='safety-card glass-card'>
-          <Text className='safety-card__icon'>♡</Text>
-          <Text className='safety-card__title'>{safetyMessage.title}</Text>
-          <Text className='safety-card__body'>{safetyMessage.body}</Text>
-          <View className='safety-card__action'>{safetyMessage.action}</View>
-          <Button className='secondary-button' onClick={() => setShowSafety(false)}>我知道了</Button>
-        </View>
-      ) : (
         <View className='capture-card glass-card'>
           <View className='capture-card__title'>
             <Text>今天是哪只心情怪兽跑出来了？</Text><Text className='capture-card__pencil'>✎</Text>
@@ -185,7 +188,6 @@ export default function IndexPage() {
           </Button>
           <View className='privacy-note'><Text>♢</Text><Text>对话只按你的授权保存在本机</Text><Text>♙</Text></View>
         </View>
-      )}
       </View>
       </View>
 

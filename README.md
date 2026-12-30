@@ -8,24 +8,31 @@
 
 2026-08-26 起按 [SDD 流程](specs/README.md) 开发。当前新增目标是 [Web 朋友内测版](specs/001-web-friends-beta/spec.md)：复用 Taro H5，接通受保护的真实模型调用，并交付可访问的链接。
 
-**当前阶段：[电脑端核心流程预览](specs/002-desktop-preview/spec.md) 的 B「陪伴工作室」方向已完成本地实现与验收。** 此阶段只使用本地规则，真实 API 与朋友在线部署留待后续；001 仍是后续草案。下方的已完成内容是既有 V0.4 基线，不能据此认为朋友已能使用在线 AI 版本。
+**2026-12-27 复测通过，电脑和手机布局的 H5 均可在本机使用。** 启动后打开 [心情怪兽收容所](http://127.0.0.1:10086/)。本地模式用规则选择怪兽和行动，无需账号、云环境或模型密钥。已验证中断后继续、行动与照顾两条路径、记录授权、PNG 下载。详见 [本轮验收记录](specs/003-usable-release/acceptance.md#2026-12-27-缺陷复测)。
+
+[可用性完善与后端设计](specs/003-usable-release/spec.md) 已有受保护 HTTP 接口，本机联调用模拟服务。真实 CloudBase、模型、微信真机和公网访问仍待验收。[004 理解能力 P0](specs/004-ai-understanding/acceptance.md) 已完成本机开发和零费用模拟联调。默认预览走本地规则。另行同意后，受保护的接口可接收模型提出的事实、卡点、问题和动作候选，由程序核对依据、选择怪兽和时长。只在点击后计时。
+
+**建议先试一次改口。** 输入「我想写周报，但一直拖延」，在行动卡点「理解偏了」，再输入「其实周报已经写完了，我只想检查数字，只有两分钟」。应撤下写作建议，改为核对一个数字。输入「我就想吐槽两句，先别给建议」可以只说一句就结束。
+
+用户已确认 CloudBase 云函数模块化单体 + 文档数据库 + HTTP，无账号、本机记录。[数据模型](doc/database-design-v0.1.md)、[架构决策](doc/backend-architecture-review-v0.1.md)、[运行与部署](doc/backend-deployment-v0.1.md)、[验收记录](specs/003-usable-release/acceptance.md)。代码完成、本地测试和真实上线分别记录。
 
 ## 当前完成内容
 
 - 首页输入、快捷情绪、热门怪兽与自定义底部导航
-- 紫色收容员驱动的卡片式 Agent 会话与单问题槽位收集
+- 每轮只追问必要信息，支持改口、短倾诉、暂停、切换照顾或行动、调整时长和主动评价
 - 捕获动画与分阶段加载文案
 - 16 只固定怪兽的本地规则匹配
 - 情绪类先照顾、借口/混合类直接行动的双路径编排
 - 30 秒 / 2 分钟 / 5 分钟 / 10 分钟微行动、可靠计时、完成反馈与最多两次自动降阶
 - 今日怪兽卡、借口死亡证明、怪兽出院证明
-- 使用真实任务数据的动态 Canvas 分享图与 30 分钟短期分享草稿
+- Canvas 分享图按允许的任务类别、通用文案和实际时长生成，草稿暂存 30 分钟
 - 本地图鉴、行动记录详情、14 天任务调整时间线与过期摘要视图
 - 完成 3 次后解锁的真实自然周行动洞察
 - 14 天本地完整会话、长期结构化摘要、记忆授权与一键清理
 - 高风险输入安全回应，不生成娱乐化怪兽结果
-- CloudBase `analyzeMood` 云函数骨架：服务端调用模型、结构校验、失败重试一次、兜底文案
-- CloudBase `runActionAgent` 云函数：结构化 Agent 决策、固定怪兽约束、模型文案改写与确定性降级
+- CloudBase `shelterApi`：独立云授权、邀请码、短期凭据、事务额度、幂等与版本化理解结果校验
+- 旧 `runActionAgent` 禁用，`analyzeMood` 只保留无费用规则兼容输出
+- 云失败可明确选择本地继续；按条标记回应来源
 - 不包含原始对话的本地指标事件队列
 - 微信小程序与 H5 双端构建
 
@@ -42,45 +49,48 @@
 
 ## 本地运行
 
-```bash
-npm install
-npm run dev:weapp
-```
-
-将项目根目录导入微信开发者工具，`miniprogramRoot` 已配置为 `dist/weapp/`。
-
-H5 预览：
+已有依赖时，在项目根目录运行以下命令即可体验网页。
 
 ```bash
 npm run dev:h5
 ```
 
-开发服务器固定监听 `127.0.0.1:10086`；这是本机预览地址，不是朋友可访问的公网链接。宽度达到 1024 CSS px 时显示 B 方案桌面界面，较窄视口沿用原手机界面。
+首次安装请先在根目录执行 `npm ci`。要运行完整测试或联调模拟后端，还需执行 `npm ci --prefix cloudfunctions/shelterApi`。本轮验证使用 Node.js 25.9.0，测试使用 Node.js 的 TypeScript 加载与模块注册接口。
+
+1. 打开 [本机网页](http://127.0.0.1:10086/)，选择「我又拖延了」并点击「开始收容」。
+2. 选择记忆方式。允许记忆后可以刷新续做。「仅完成这一次」不留长期记录，完成后分享草稿暂存 30 分钟。
+3. 点击「直接给我方案」查看明日鸽子怪的第一步。可选「换一步」或「太难了」。计时后确认达到完成标准，再生成出院证明。
+
+开发服务只监听本机 `127.0.0.1:10086`。宽度达到 1024 CSS px 时显示桌面工作室，较窄视口使用手机布局。H5 开发输出在 `dist/h5-dev`，正式构建在 `dist/h5`，两者分开。H5 重启会重新编译页面配置，首次打开可能多等几秒。
+
+### 微信小程序
+
+```bash
+npm run dev:weapp
+```
+
+将项目根目录导入微信开发者工具，`miniprogramRoot` 已配置为 `dist/weapp/`。
 
 ## 构建
 
 ```bash
 npm run typecheck
 npm run test:agent
+npm run test:backend
 npm run test:client
+npm run test:understanding
+npm run build:backend
 npm run build:weapp
 npm run build:h5
 ```
 
 ## CloudBase 接入
 
-1. 在腾讯云 CloudBase 创建环境并部署 `cloudfunctions/analyzeMood` 和 `cloudfunctions/runActionAgent`。
-2. 在云函数环境变量中配置：
-   - `MODEL_API_URL`：OpenAI-compatible Chat Completions 地址
-   - `MODEL_API_KEY`：模型密钥
-   - `MODEL_NAME`：模型名称
-3. 本地构建时配置：
+按 [后端部署手册](doc/backend-deployment-v0.1.md) 建库、配置权限、替换旧函数、发布受保护 API。服务端默认关闭模型，建议全站每天 1,000 次模型尝试、邀请码每天 20 次；真实模型和预算尚待配置。
 
-```bash
-TARO_APP_USE_CLOUD=true TARO_APP_CLOUDBASE_ENV=你的环境ID npm run build:weapp
-```
+本地零费用接口联调：先 `npm ci --prefix cloudfunctions/shelterApi`，运行 `npm run dev:api -- --stub-model`；另一终端运行 `TARO_APP_API_BASE_URL=http://127.0.0.1:10087 npm run dev:h5`。测试邀请码和限制见部署手册，不能部署模拟服务到公网。
 
-没有模型环境变量时，两个云函数都会返回固定规则表的安全兜底结果。前端只接收结构化响应，模型不能直接启动计时或修改本地存储。
+前端只配置公开的 `TARO_APP_API_BASE_URL`，不再使用 Taro.cloud 调用旧函数。
 
 ## 角色素材
 
@@ -104,8 +114,11 @@ src/
   utils/          安全输入识别
   assets/         运行时角色素材
 cloudfunctions/
-  analyzeMood/    CloudBase 云函数
-  runActionAgent/ Agent 编排云函数
+  shelterApi/     受保护 HTTP API、事务仓储、模型适配
+  analyzeMood/    无模型费用的旧格式兼容入口
+  runActionAgent/ 禁用的旧入口
+database/         CloudBase 集合、索引、权限清单
+scripts/          本地联调、后端打包、数据库运维
 artwork/
   monsters/       高清透明角色原稿与提示词
 doc/

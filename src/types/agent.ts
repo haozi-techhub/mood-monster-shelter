@@ -3,6 +3,8 @@ import type { MonsterCategory } from '../data/monsters'
 export type AgentPhase =
   | 'intake'
   | 'clarifying'
+  | 'listening'
+  | 'listened'
   | 'care'
   | 'proposal'
   | 'ready'
@@ -23,6 +25,11 @@ export type TaskAdjustmentType = 'rescope' | 'alternative'
 export type TaskAdjustmentReason = BlockReason | 'requested_alternative'
 
 export interface AgentSlots {
+  progress?: string
+  signal?: string
+  constraint?: 'away' | 'phone' | 'no_screen' | 'no_edit' | 'plan'
+  intent?: 'care' | 'action' | 'listen' | 'pause'
+  timeLimitSeconds?: number
   currentState: string
   targetOutcome: string
   primaryBlocker: string
@@ -30,7 +37,10 @@ export interface AgentSlots {
   availableMinutes: AvailableMinutes
 }
 
+export type ResponseSource = 'local' | 'model' | 'safety' | 'simulated'
+
 export interface ConversationTurn {
+  source?: ResponseSource
   id: string
   role: 'user' | 'assistant'
   content: string
@@ -48,6 +58,7 @@ export interface MonsterReference {
 
 export interface MicroTask {
   id: string
+  category?: string
   kind: TaskKind
   title: string
   rationale: string
@@ -72,6 +83,7 @@ export interface SafetyResponse {
 }
 
 export type AgentAction =
+  | { type: 'listen'; finished: boolean; pause?: boolean }
   | { type: 'ask_slot'; slot: SlotKey; options: string[] }
   | { type: 'offer_care'; task: MicroTask }
   | { type: 'propose_task'; task: MicroTask }
@@ -88,12 +100,17 @@ export interface AgentTurnRequest {
   memoryContext: MemorySummary[]
   expectedSlot?: SlotKey
   clarificationCount: number
+  understandingVersion?: 2
+  revision?: boolean
+  previousStep?: string
   forcePlan?: boolean
 }
 
 export interface AgentTurnResponse {
+  source?: ResponseSource
   phase: AgentPhase
   reply: string
+  fullSlots?: boolean
   slotPatch: Partial<AgentSlots>
   missingSlots: SlotKey[]
   confidence: number
@@ -107,6 +124,8 @@ export interface AgentSession {
   slots: Partial<AgentSlots>
   turns: ConversationTurn[]
   expectedSlot?: SlotKey
+  revision?: boolean
+  previousStep?: string
   monsterSlug?: string
   task?: MicroTask
   action?: AgentAction
@@ -129,15 +148,16 @@ export interface MemorySummary {
   sessionId: string
   completedAt: number
   monsterSlug: string
-  monsterType: MonsterCategory
+  monsterType: MonsterCategory | '未匹配'
   goalCategory: string
   blockerCategory: string
-  energyLevel: EnergyLevel
+  energyLevel: EnergyLevel | 'unknown'
   actionType: TaskKind
   plannedSeconds: number
   outcome: SessionOutcome
   rescopeCount: number
   rescopeReasons: BlockReason[]
+  ratedByUser?: boolean
   helpfulness: 0 | 1 | 2 | 3
 }
 
@@ -159,15 +179,16 @@ export interface AgentRecordDetail {
   createdAt?: number
   completedAt: number
   monsterSlug: string
-  monsterType: MonsterCategory
+  monsterType: MonsterCategory | '未匹配'
   goalCategory: string
   blockerCategory: string
-  energyLevel: EnergyLevel
+  energyLevel: EnergyLevel | 'unknown'
   actionType: TaskKind
   plannedSeconds: number
   outcome: SessionOutcome
   rescopeCount: number
   rescopeReasons: BlockReason[]
+  ratedByUser?: boolean
   helpfulness: 0 | 1 | 2 | 3
   task?: MicroTask
   adjustments: TaskAdjustment[]
@@ -202,6 +223,8 @@ export interface AgentConsent {
 export type AgentEventName =
   | 'agent_session_start'
   | 'slot_answered'
+  | 'understanding_feedback'
+  | 'task_helpfulness'
   | 'task_proposed'
   | 'task_started'
   | 'checkin_result'

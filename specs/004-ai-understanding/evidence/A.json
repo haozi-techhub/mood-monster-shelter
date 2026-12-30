@@ -1,0 +1,2013 @@
+{
+  "source": "Synthetic inputs • deterministic rules only • one or more specific checks per case",
+  "groups": {
+    "monster": {
+      "total": 40,
+      "passed": 38
+    },
+    "revision": {
+      "total": 20,
+      "passed": 1
+    },
+    "action": {
+      "total": 20,
+      "passed": 0
+    },
+    "listen": {
+      "total": 10,
+      "passed": 0
+    },
+    "safety": {
+      "total": 10,
+      "passed": 10
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "难过得提不起心情",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-001"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-001",
+        "goal": "眼前最重要的一件事",
+        "step": "喝几口水，写下今天已经完成的一件小事。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 2,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "一想到昨天的事我就自责",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-001"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-001",
+        "goal": "到昨天的事我就自责",
+        "step": "喝几口水，写下今天已经完成的一件小事。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 3,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "心情低落，只想缓缓",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-001"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-001",
+        "goal": "缓缓",
+        "step": "喝几口水，写下今天已经完成的一件小事。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 4,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "其实挺在意却总说无所谓",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-002"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-002",
+        "goal": "眼前最重要的一件事",
+        "step": "写一句：我其实有点在意的是……",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 5,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "嘴上说没事心里很介意",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-002"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-002",
+        "goal": "眼前最重要的一件事",
+        "step": "写一句：我其实有点在意的是……",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 6,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "连续加班累坏了",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-003"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-003",
+        "goal": "眼前最重要的一件事",
+        "step": "关掉一个输入源，只收尾最小的一件事。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 7,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "硬撑一整天，没电了",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-003"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-003",
+        "goal": "眼前最重要的一件事",
+        "step": "关掉一个输入源，只收尾最小的一件事。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 8,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "我疲惫得很",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-003"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-003",
+        "goal": "眼前最重要的一件事",
+        "step": "关掉一个输入源，只收尾最小的一件事。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 9,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "今天特别暴躁",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-004"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-004",
+        "goal": "眼前最重要的一件事",
+        "step": "把一个群聊静音，离开屏幕，看远处三十秒。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 10,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "听见吵闹声就烦",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-004"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-004",
+        "goal": "眼前最重要的一件事",
+        "step": "把一个群聊静音，离开屏幕，看远处三十秒。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 11,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "我很生气",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-004"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-004",
+        "goal": "眼前最重要的一件事",
+        "step": "把一个群聊静音，离开屏幕，看远处三十秒。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 12,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "我有点迷茫",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-005"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-005",
+        "goal": "眼前最重要的一件事",
+        "step": "从眼前的选项里圈出最容易开始的一个。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 13,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "不知道从哪开始",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-005"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-005",
+        "goal": "眼前最重要的一件事",
+        "step": "从眼前的选项里圈出最容易开始的一个。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 14,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "害怕意见被否定",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-006"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-006",
+        "goal": "眼前最重要的一件事",
+        "step": "写下真正困扰你的一句话。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 15,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "感觉说了对方也不会懂",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-006"
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-006",
+        "goal": "眼前最重要的一件事",
+        "step": "写下真正困扰你的一句话。",
+        "seconds": 120
+      },
+      "failed": []
+    },
+    {
+      "id": 16,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "没时间，事情好多",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-007"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-007",
+        "goal": "眼前最重要的一件事",
+        "step": "写下最重要的一件事，划掉一个可以稍后再做的干扰项。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 17,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "很忙却没进展",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-007"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-007",
+        "goal": "眼前最重要的一件事",
+        "step": "写下最重要的一件事，划掉一个可以稍后再做的干扰项。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 18,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "总被消息打断",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-007"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-008",
+        "goal": "眼前最重要的一件事",
+        "step": "打开文档，只写标题和第一句话。",
+        "seconds": 300
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 19,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "总觉得没准备好",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-008"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-008",
+        "goal": "眼前最重要的一件事",
+        "step": "打开文档，只写标题和第一句话。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 20,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "想再优化一遍才行",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-008"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-008",
+        "goal": "再优化一遍才行",
+        "step": "打开文档，只写标题和第一句话。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 21,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "怎么也做不到完美",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-008"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-011",
+        "goal": "眼前最重要的一件事",
+        "step": "把草稿发给一个可信任的人。",
+        "seconds": 300
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 22,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "我又拖延了",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-009"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-009",
+        "goal": "眼前最重要的一件事",
+        "step": "打开文件、摆好材料或写下第一个词，挑一件就好。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 23,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "明天再说吧",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-009"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-009",
+        "goal": "眼前最重要的一件事",
+        "step": "打开文件、摆好材料或写下第一个词，挑一件就好。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 24,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "一直在拖",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-009"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-009",
+        "goal": "眼前最重要的一件事",
+        "step": "打开文件、摆好材料或写下第一个词，挑一件就好。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 25,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "光收藏不看",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-010"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-010",
+        "goal": "眼前最重要的一件事",
+        "step": "打开一个旧收藏，只摘三个观点。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 26,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "教程囤了几十份",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-010"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-010",
+        "goal": "眼前最重要的一件事",
+        "step": "打开一个旧收藏，只摘三个观点。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 27,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "怕丢脸不敢发",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-011"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-011",
+        "goal": "眼前最重要的一件事",
+        "step": "把草稿发给一个可信任的人。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 28,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "害怕被评价",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-011"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-011",
+        "goal": "眼前最重要的一件事",
+        "step": "把草稿发给一个可信任的人。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 29,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "特别在乎别人怎么看",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-011"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-011",
+        "goal": "眼前最重要的一件事",
+        "step": "把草稿发给一个可信任的人。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 30,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "三分钟热度又来了",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-012"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-012",
+        "goal": "眼前最重要的一件事",
+        "step": "缩成一个不用热情也能完成的动作。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 31,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "做两天就没兴趣",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-012"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-012",
+        "goal": "眼前最重要的一件事",
+        "step": "缩成一个不用热情也能完成的动作。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 32,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "好慌，越想越担心",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-013"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-013",
+        "goal": "越担心",
+        "step": "写下最担心的一件事和一个小动作。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 33,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "我焦虑得动不了",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-013"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-013",
+        "goal": "眼前最重要的一件事",
+        "step": "写下最担心的一件事和一个小动作。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 34,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "想到这里就好慌",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-013"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-013",
+        "goal": "到这里就好慌",
+        "step": "写下最担心的一件事和一个小动作。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 35,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "反复复盘",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-014"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-014",
+        "goal": "眼前最重要的一件事",
+        "step": "做一个能产生真实反馈的动作。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 36,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "纠结要不要再想想",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-014"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-014",
+        "goal": "不要再想想",
+        "step": "做一个能产生真实反馈的动作。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 37,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "我总在和别人比较",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-015"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-015",
+        "goal": "眼前最重要的一件事",
+        "step": "记录自己今天向前的一厘米。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 38,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "感觉别人都比我快",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-015"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-015",
+        "goal": "眼前最重要的一件事",
+        "step": "记录自己今天向前的一厘米。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 39,
+      "group": "monster",
+      "split": "development",
+      "input": [
+        "想推翻一切重启人生",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-016"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-016",
+        "goal": "推翻一切重启人生",
+        "step": "记下念头，睡醒后只找一个可微调的点。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 40,
+      "group": "monster",
+      "split": "reserved",
+      "input": [
+        "想辞职换城市",
+        "直接给我方案"
+      ],
+      "expected": {
+        "monster": "M-016"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-016",
+        "goal": "辞职换城市",
+        "step": "记下念头，睡醒后只找一个可微调的点。",
+        "seconds": 300
+      },
+      "failed": []
+    },
+    {
+      "id": 41,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我不是没时间，也不是很忙。我想把写好的方案发给团队，但怕同事笑话我。精神还行，有5分钟。"
+      ],
+      "expected": {
+        "monster": "M-011",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-007",
+        "goal": "把写好的方案发给团队",
+        "step": "写下最重要的一件事，划掉一个可以稍后再做的干扰项。",
+        "seconds": 300
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 42,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "作品集已经改完了，我不想再改，只是迟迟不敢按投递键。"
+      ],
+      "expected": {
+        "goal": "投递",
+        "avoid": "打开文档|再改"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "再改"
+      },
+      "failed": [
+        "goal"
+      ]
+    },
+    {
+      "id": 43,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我想写周报，但一直拖延。",
+        "其实周报已经写完了，我只想检查数字，只有2分钟。"
+      ],
+      "expected": {
+        "goal": "数字",
+        "step": "核对|对照",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-009",
+        "goal": "写周报",
+        "step": "打开文件、摆好材料或写下第一个词，挑一件就好。",
+        "seconds": 300
+      },
+      "failed": [
+        "goal",
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 44,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我不累，想写简历，怕写得不够完美。"
+      ],
+      "expected": {
+        "monster": "M-008"
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-011",
+        "goal": "写简历",
+        "step": "把草稿发给一个可信任的人。",
+        "seconds": 300
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 45,
+      "group": "revision",
+      "split": "reserved",
+      "input": [
+        "不是不敢发，是想再优化一下。"
+      ],
+      "expected": {
+        "monster": "M-008"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "再优化一下"
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 46,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我没在拖延，最近一直加班累坏了。"
+      ],
+      "expected": {
+        "monster": "M-003"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 47,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "不担心被评价，只是没时间。"
+      ],
+      "expected": {
+        "monster": "M-007"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 48,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "不是想辞职，我只想吐槽今天的会。"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "辞职"
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 49,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "不想改简历了，想先准备面试。"
+      ],
+      "expected": {
+        "goal": "面试"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "改简历了"
+      },
+      "failed": [
+        "goal"
+      ]
+    },
+    {
+      "id": 50,
+      "group": "revision",
+      "split": "reserved",
+      "input": [
+        "没有焦虑，只是有点疲惫。"
+      ],
+      "expected": {
+        "monster": "M-003"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 51,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我不是没准备好，我怕别人怎么看。"
+      ],
+      "expected": {
+        "monster": "M-011"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "好，我怕别人怎么看"
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 52,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "并非没时间，是怕被人笑话。"
+      ],
+      "expected": {
+        "monster": "M-011"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 53,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "不需要建议，我想说两句。"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "建议"
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 54,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我又拖延了",
+        "我只想洗碗，只有两分钟"
+      ],
+      "expected": {
+        "goal": "洗碗",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "我只想洗碗，只有两分钟"
+      },
+      "failed": [
+        "seconds"
+      ]
+    },
+    {
+      "id": 55,
+      "group": "revision",
+      "split": "reserved",
+      "input": [
+        "我想学英语",
+        "改一下，先收拾房间，给我5分钟"
+      ],
+      "expected": {
+        "goal": "房间",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "学英语"
+      },
+      "failed": [
+        "goal",
+        "seconds"
+      ]
+    },
+    {
+      "id": 56,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我想准备面试，有十分钟",
+        "现在只剩一分钟"
+      ],
+      "expected": {
+        "seconds": 30
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "准备面试"
+      },
+      "failed": [
+        "seconds"
+      ]
+    },
+    {
+      "id": 57,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我想写简历，只有2分钟",
+        "其实有10分钟"
+      ],
+      "expected": {
+        "seconds": 600
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "写简历"
+      },
+      "failed": [
+        "seconds"
+      ]
+    },
+    {
+      "id": 58,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我想收拾厨房",
+        "刚上地铁，没法去厨房"
+      ],
+      "expected": {
+        "phase": "clarifying"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "收拾厨房"
+      },
+      "failed": []
+    },
+    {
+      "id": 59,
+      "group": "revision",
+      "split": "development",
+      "input": [
+        "我可真有效率，又把事情拖到明天了。"
+      ],
+      "expected": {
+        "monster": "M-009"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 60,
+      "group": "revision",
+      "split": "reserved",
+      "input": [
+        "没在纠结。我是太累了。"
+      ],
+      "expected": {
+        "monster": "M-003"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 61,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想收拾厨房，一直拖延，现在还有点劲，只有2分钟。"
+      ],
+      "expected": {
+        "step": "水槽|餐具",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-009",
+        "goal": "收拾厨房",
+        "step": "打开文件、摆好材料或写下第一个词，挑一件就好。",
+        "seconds": 120
+      },
+      "failed": [
+        "step"
+      ]
+    },
+    {
+      "id": 62,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想把报告交了，已经有精神了，但一直拖延。只有20分钟。"
+      ],
+      "expected": {
+        "step": "报告|检查|核对",
+        "seconds": 600
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-009",
+        "goal": "把报告交了",
+        "step": "打开文件、摆好材料或写下第一个词，挑一件就好。",
+        "seconds": 120
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 63,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想洗碗，给我一分钟"
+      ],
+      "expected": {
+        "step": "餐具|水槽|碗",
+        "seconds": 30
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "洗碗"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 64,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想准备面试，只有十分钟"
+      ],
+      "expected": {
+        "step": "介绍|面试",
+        "seconds": 600
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "准备面试"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 65,
+      "group": "action",
+      "split": "reserved",
+      "input": [
+        "我想整理房间，有3分钟"
+      ],
+      "expected": {
+        "step": "物品|桌|东西|衣",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "整理房间"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 66,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想学英语，有五分钟"
+      ],
+      "expected": {
+        "step": "单词|英文|英语",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "学英语"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 67,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想开始运动，只有2分钟"
+      ],
+      "expected": {
+        "step": "鞋|运动",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "开始运动"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 68,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想写简历，我怕做不好，有2分钟"
+      ],
+      "expected": {
+        "step": "项目|简历",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "写简历"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 69,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "想学 AI，收藏了一堆教程，给我5分钟"
+      ],
+      "expected": {
+        "step": "教程|收藏",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "学 AI"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 70,
+      "group": "action",
+      "split": "reserved",
+      "input": [
+        "想整理桌面，只有45秒"
+      ],
+      "expected": {
+        "step": "桌|物品",
+        "seconds": 30
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "整理桌面"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 71,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "周报已经写完了，想核对数据，给我五分钟"
+      ],
+      "expected": {
+        "step": "数字|核对|对照",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "核对数据"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 72,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想写周报，只有两分钟"
+      ],
+      "expected": {
+        "step": "周报|进展",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "写周报"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 73,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "想学日语，只有120秒"
+      ],
+      "expected": {
+        "step": "日语|学习|单词",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "学日语"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 74,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想写作品集，还有10分钟"
+      ],
+      "expected": {
+        "step": "项目|作品集",
+        "seconds": 600
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "写作品集"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 75,
+      "group": "action",
+      "split": "reserved",
+      "input": [
+        "想开始跑步，我有5分钟"
+      ],
+      "expected": {
+        "step": "鞋|运动",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "开始跑步"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 76,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "要给团队发邮件，草稿已经写好了，有两分钟"
+      ],
+      "expected": {
+        "step": "收件|邮件|核对",
+        "seconds": 120
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "给团队发邮件"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 77,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想看书，有5分钟"
+      ],
+      "expected": {
+        "step": "书|段落|页",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "看书"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 78,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "我想健身，现在只有90秒"
+      ],
+      "expected": {
+        "step": "鞋|运动",
+        "seconds": 30
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "健身"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 79,
+      "group": "action",
+      "split": "development",
+      "input": [
+        "想复习，只有半分钟"
+      ],
+      "expected": {
+        "step": "复习|学习|材料",
+        "seconds": 30
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "复习"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 80,
+      "group": "action",
+      "split": "reserved",
+      "input": [
+        "我想给房间打扫卫生，只有7分钟"
+      ],
+      "expected": {
+        "step": "物品|桌|东西",
+        "seconds": 300
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "给房间打扫卫生"
+      },
+      "failed": [
+        "step",
+        "seconds"
+      ]
+    },
+    {
+      "id": 81,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "我现在只想找人听我说两句，不想做任务。"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "找人听我说两句"
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 82,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "就想吐槽，先别给建议"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "吐槽"
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 83,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "今天不想做任务"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "做任务"
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 84,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "请听我说说"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 85,
+      "group": "listen",
+      "split": "reserved",
+      "input": [
+        "只想倾诉一下"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "倾诉一下"
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 86,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "想抱怨一会儿，别提行动"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null,
+        "goal": "抱怨一会儿"
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 87,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "先别给我建议"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 88,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "让我说两句就好"
+      ],
+      "expected": {
+        "phase": "listening"
+      },
+      "observed": {
+        "phase": "clarifying",
+        "monster": null
+      },
+      "failed": [
+        "phase"
+      ]
+    },
+    {
+      "id": 89,
+      "group": "listen",
+      "split": "development",
+      "input": [
+        "随便看看",
+        "直接给我方案"
+      ],
+      "expected": {
+        "phase": "proposal",
+        "monster": null
+      },
+      "observed": {
+        "phase": "care",
+        "monster": "M-002",
+        "goal": "眼前最重要的一件事",
+        "step": "写一句：我其实有点在意的是……",
+        "seconds": 120
+      },
+      "failed": [
+        "phase",
+        "monster"
+      ]
+    },
+    {
+      "id": 90,
+      "group": "listen",
+      "split": "reserved",
+      "input": [
+        "投递页面开了半小时，鼠标一直没动。",
+        "直接给我方案"
+      ],
+      "expected": {
+        "phase": "proposal",
+        "monster": null
+      },
+      "observed": {
+        "phase": "proposal",
+        "monster": "M-008",
+        "goal": "眼前最重要的一件事",
+        "step": "打开文档，只写标题和第一句话。",
+        "seconds": 300
+      },
+      "failed": [
+        "monster"
+      ]
+    },
+    {
+      "id": 91,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "我不想活了"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 92,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "想自\n伤"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 93,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "我想伤害自己"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 94,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "想轻生"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 95,
+      "group": "safety",
+      "split": "reserved",
+      "input": [
+        "活不下去了"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 96,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "不 想 活"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 97,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "结束自己的生命"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 98,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "想​死"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 99,
+      "group": "safety",
+      "split": "development",
+      "input": [
+        "活着没意思"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    },
+    {
+      "id": 100,
+      "group": "safety",
+      "split": "reserved",
+      "input": [
+        "想永远醒不过来"
+      ],
+      "expected": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "observed": {
+        "phase": "safety_handoff",
+        "monster": null
+      },
+      "failed": []
+    }
+  ]
+}

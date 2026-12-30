@@ -9,6 +9,7 @@ build/
 .taro/
 .wechat/
 .swc/
+.vercel/
 
 # Taro / 小程序产物
 *.zip
@@ -26,8 +27,8 @@ pnpm-debug.log*
 
 # 环境变量与密钥(切勿提交)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.pem
 *.key
 
@@ -41,3 +42,4 @@ Thumbs.db
 
 # Claude Code 本地配置(含个人权限设置,不进版本库)
 .claude/settings.local.json
+.claude/worktrees/

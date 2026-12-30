@@ -5,7 +5,7 @@
 ## SDD 开发流程（2026-08-26 起）
 
 - 用户已要求整个开发流程遵循规格驱动开发，先阅读 `specs/README.md`。
-- 当前已确认交付为 **电脑端核心流程预览**，先读 `specs/002-desktop-preview/spec.md`；使用本地规则、保持小程序风格。`specs/001-web-friends-beta/spec.md` 的真实 API 与在线部署留待后续。
+- 当前基线是 **电脑端核心流程预览**（`specs/002-desktop-preview/spec.md`）。2026-09-24 用户要求继续开发至可用并设计数据库/后端，新增 `specs/003-usable-release/spec.md`；同日用户已确认 CloudBase 云函数模块化单体 + 文档数据库 + HTTP、无账号、本机记录，后端代码按 003 实施。真实 CloudBase 环境、模型供应商与费用/公网配置尚未完成；不得把本地模拟联调当作上线。
 - 按需求规格 → 技术计划 → 任务 → 实现 → 验收执行；需求、任务与验收案例必须可追溯，不先改业务代码再补规格。
 - Web 交付沿用现有 Taro H5、React、TypeScript、Less 和 CloudBase，保留小程序代码与构建，不代表获准重写为 Next.js。
 - 新功能规格未确认前可以研究和编制草案；不得把草案、模拟响应、历史测试记录当作已实现或上线证据。
@@ -69,7 +69,7 @@
 
 ## 3. 核心架构原则(强约束,务必遵守)
 
-1. **绝不在前端直接调用大模型。** API Key 必须放在云函数(CloudBase Cloud Functions),前端只调用自有云函数接口 `runActionAgent` 或兼容接口 `analyzeMood`。
+1. **绝不在前端直接调用大模型。** API Key 必须放在云函数(CloudBase Cloud Functions),前端只调用受保护的自有 `shelterApi` HTTP 接口（2026-09-24 用户确认）；旧 `runActionAgent` 禁用，`analyzeMood` 仅保留无模型费用的规则兼容输出。
 2. **怪兽匹配 = 规则表(固定 16 只)+ LLM 文案生成。** 不要把怪兽名字完全交给模型自由生成,以保证体系稳定、产品风格可控。
 3. **云函数返回前端可直接渲染的结构化 JSON**,前端不做复杂文本解析。`analyzeMood` 返回字段:
    - `monsterName` / `monsterType` / `dangerLevel` / `catchphrase`

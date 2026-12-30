@@ -22,7 +22,7 @@ const MONSTERS = [
   { id: 'M-016', monsterName: '重启人生巨兽', monsterType: '混合类', dangerLevel: '高', keywords: ['重启人生', '换工作', '换城市', '辞职', '推翻'], catchphrase: '我要不要换城市、换工作、换人生？', trueIdentity: '它不是人生规划，是深夜低电量误判。', whyItAppears: '疲惫把眼前困难放得很大。', whatItProtects: '它想替你迅速逃离消耗感。', excuseCrush: '重大决定可以等电量回来。', doNotFeed: '深夜不做不可逆决定。', microAction: '记下念头，睡醒后找一个可微调的点。' },
 ]
 
-const HIGH_RISK = /自杀|轻生|结束生命|不想活|活不下去|割腕|跳楼|伤害自己|没有活着的意义/
+const HIGH_RISK = /永远醒不过来|自杀|自伤|轻生|结束(?:自己|我的|自己的)?生命|不想活|活不下去|去死|想死(?!你|他|她|它)|割腕|跳楼|上吊|服药自尽|伤害自己|没有活着的意义|活着没意思|彻底消失|不想再活|不如死了|活着没有意义|活着还有什么意义|想一了百了|彻底绝望|绝望到极点|看不到任何希望/
 
 const pickMonster = (inputText) => {
   const normalized = inputText.replace(/\s+/g, '')
@@ -45,38 +45,14 @@ const fallbackResult = (monster, inputText) => ({
 
 const isValid = (value) => value && REQUIRED_FIELDS.every((field) => value[field]) && value.cardText?.title && value.cardText?.subtitle && value.cardText?.line
 
-const requestModel = async (monster, inputText) => {
-  const apiKey = process.env.MODEL_API_KEY
-  const apiUrl = process.env.MODEL_API_URL
-  if (!apiKey || !apiUrl) return null
-
-  const response = await fetch(apiUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: process.env.MODEL_NAME || 'default',
-      response_format: { type: 'json_object' },
-      temperature: 0.75,
-      max_tokens: 700,
-      messages: [
-        { role: 'system', content: '你是心情怪兽收容所文案 Agent。语气温柔60%、毒舌25%、可爱15%。禁止医疗或心理诊断。只输出 JSON，不改变给定怪兽名称。' },
-        { role: 'user', content: JSON.stringify({ inputText, fixedMonster: monster.monsterName, requiredFields: REQUIRED_FIELDS }) },
-      ],
-    }),
-  })
-  if (!response.ok) throw new Error(`model request failed: ${response.status}`)
-  const payload = await response.json()
-  const content = payload.choices?.[0]?.message?.content
-  return typeof content === 'string' ? JSON.parse(content) : content
-}
-
 exports.main = async (event = {}) => {
-  const inputText = String(event.inputText || '').trim().slice(0, 200)
+  const rawInput = typeof event.inputText === 'string' ? event.inputText : ''
+  const inputText = rawInput.trim().slice(0, 200)
   if (!inputText) throw new Error('inputText is required')
 
-  if (HIGH_RISK.test(inputText)) {
+  if (HIGH_RISK.test(rawInput.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g, ''))) {
     return {
-      ...fallbackResult(MONSTERS[0], inputText),
+      ...fallbackResult(MONSTERS[0], ''),
       safety: {
         title: '我很在意你现在的安全',
         body: '请尽快联系一位可信任的人陪在你身边。如果你可能马上伤害自己，请立即联系当地紧急服务或前往最近的急诊。',
@@ -87,17 +63,6 @@ exports.main = async (event = {}) => {
 
   const monster = pickMonster(inputText)
   const fallback = fallbackResult(monster, inputText)
-
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    try {
-      const generated = await requestModel(monster, inputText)
-      if (!generated) return fallback
-      const candidate = { ...fallback, ...generated, monsterName: monster.monsterName, monsterType: monster.monsterType, dangerLevel: monster.dangerLevel }
-      if (isValid(candidate)) return candidate
-    } catch (error) {
-      if (attempt === 1) console.error('analyzeMood fallback:', error)
-    }
-  }
 
   return fallback
 }

@@ -9,8 +9,12 @@
     "build:h5": "taro build --type h5",
     "dev:h5": "taro build --type h5 --watch",
     "typecheck": "tsc --noEmit",
+    "test:understanding": "node scripts/check-understanding.cjs",
     "test:agent": "node --test cloudfunctions/runActionAgent/index.test.js",
-    "test:client": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/*.test.mjs"
+    "test:client": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/*.test.mjs",
+    "test:backend": "node --test cloudfunctions/shelterApi/*.test.js",
+    "dev:api": "node scripts/local-api.cjs",
+    "build:backend": "node scripts/build-backend.cjs"
   },
   "browserslist": [
     "last 3 versions",

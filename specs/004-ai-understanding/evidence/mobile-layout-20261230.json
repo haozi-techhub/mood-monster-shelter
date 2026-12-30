@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-30",
+  "environment": "macOS / Node 25.9.0 / Chrome 159 / H5 production / local rules",
+  "units": "CSS px, rounded to at most 2 decimals",
+  "cases": [
+    "V6 (UI-01)",
+    "V7 (UI-02)"
+  ],
+  "before": [
+    {
+      "viewport": "390×844",
+      "roleImage": "tomorrow-pigeon.png",
+      "buttonWidth": 253,
+      "titleWidth": 16,
+      "linesByState": {
+        "proposal": 5,
+        "expanded": 5,
+        "care": 6,
+        "timer": 5,
+        "checkin": 5,
+        "completed": 6
+      },
+      "inBounds": true,
+      "centerOffset": [
+        31.71,
+        -0.01
+      ],
+      "maxImageOverflow": 6.23,
+      "aspectDifference": 0,
+      "sharePng": [
+        1300,
+        1800
+      ]
+    },
+    {
+      "viewport": "390×844",
+      "roleImage": "shelter-guide.png",
+      "buttonWidth": 253,
+      "titleWidth": 16,
+      "linesByState": {
+        "proposal": 5,
+        "expanded": 5,
+        "edit": 5,
+        "corrected": 5,
+        "timer": 5,
+        "checkin": 5,
+        "completed": 6
+      },
+      "inBounds": true,
+      "centerOffset": [
+        57.19,
+        -0.01
+      ],
+      "maxImageOverflow": 57.19,
+      "aspectDifference": 0
+    }
+  ],
+  "after": [
+    {
+      "viewport": "320×568",
+      "roleImage": "tomorrow-pigeon.png",
+      "buttonWidth": 65,
+      "titleWidth": 138,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "care": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0,
+      "sharePng": [
+        1300,
+        1800
+      ]
+    },
+    {
+      "viewport": "360×800",
+      "roleImage": "tomorrow-pigeon.png",
+      "buttonWidth": 65,
+      "titleWidth": 178,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "care": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0,
+      "sharePng": [
+        1300,
+        1800
+      ]
+    },
+    {
+      "viewport": "375×812",
+      "roleImage": "tomorrow-pigeon.png",
+      "buttonWidth": 65,
+      "titleWidth": 193,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "care": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0,
+      "sharePng": [
+        1300,
+        1800
+      ]
+    },
+    {
+      "viewport": "390×844",
+      "roleImage": "tomorrow-pigeon.png",
+      "buttonWidth": 68,
+      "titleWidth": 201,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "care": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        -0.01,
+        -0.01
+      ],
+      "maxImageOverflow": 0.01,
+      "aspectDifference": 0,
+      "sharePng": [
+        1300,
+        1800
+      ]
+    },
+    {
+      "viewport": "430×932",
+      "roleImage": "tomorrow-pigeon.png",
+      "buttonWidth": 75,
+      "titleWidth": 222,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "care": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0,
+      "sharePng": [
+        1300,
+        1800
+      ]
+    },
+    {
+      "viewport": "320×568",
+      "roleImage": "shelter-guide.png",
+      "buttonWidth": 65,
+      "titleWidth": 138,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "edit": 1,
+        "corrected": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0
+    },
+    {
+      "viewport": "360×800",
+      "roleImage": "shelter-guide.png",
+      "buttonWidth": 65,
+      "titleWidth": 178,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "edit": 1,
+        "corrected": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0
+    },
+    {
+      "viewport": "375×812",
+      "roleImage": "shelter-guide.png",
+      "buttonWidth": 65,
+      "titleWidth": 193,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "edit": 1,
+        "corrected": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0
+    },
+    {
+      "viewport": "390×844",
+      "roleImage": "shelter-guide.png",
+      "buttonWidth": 68,
+      "titleWidth": 201,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "edit": 1,
+        "corrected": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        -0.01,
+        -0.01
+      ],
+      "maxImageOverflow": 0.01,
+      "aspectDifference": 0
+    },
+    {
+      "viewport": "430×932",
+      "roleImage": "shelter-guide.png",
+      "buttonWidth": 75,
+      "titleWidth": 222,
+      "linesByState": {
+        "proposal": 1,
+        "expanded": 1,
+        "edit": 1,
+        "corrected": 1,
+        "timer": 1,
+        "checkin": 1,
+        "completed": 1
+      },
+      "inBounds": true,
+      "centerOffset": [
+        0,
+        0
+      ],
+      "maxImageOverflow": 0,
+      "aspectDifference": 0
+    }
+  ],
+  "commands": [
+    "npm run build:h5",
+    "npm run build:weapp",
+    "npm run typecheck",
+    "npm run test:agent",
+    "npm run test:client",
+    "npm run test:backend",
+    "npm run test:understanding",
+    "npm run build:backend"
+  ],
+  "testCounts": [
+    {
+      "name": "agent",
+      "pass": 6,
+      "fail": 0
+    },
+    {
+      "name": "backend",
+      "pass": 26,
+      "fail": 0
+    },
+    {
+      "name": "client",
+      "pass": 47,
+      "fail": 0
+    }
+  ],
+  "understanding": {
+    "passed": 92,
+    "total": 100
+  }
+}

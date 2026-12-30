@@ -24,7 +24,7 @@ export function DesktopHome({ value, onChange, onStart, activeSession, safety, o
           <label data-d-label htmlFor='mood-input'>此刻的心情</label><div className='d-input-wrap'><textarea data-d-textarea ref={input} id='mood-input' maxLength={200} value={value} placeholder='比如：想开始写作品集，却总觉得还没准备好……' aria-invalid={error || undefined} aria-describedby={error ? 'mood-error' : 'mood-privacy'} onChange={(e) => { onChange(e.target.value); setError(false) }} /><span aria-hidden='true'>{value.length} / 200</span></div>
           {error && <p id='mood-error' className='d-error' role='alert'>先写下一点此刻的状态，几个字也可以。</p>}
           <div className='d-chips'>{['我没时间', '我好焦虑', '我又拖延了', '我不想干活'].map(text => <button data-d-button key={text} type='button' onClick={() => { onChange(text); setError(false); input.current?.focus() }}>{text}</button>)}</div>
-          <button data-d-button className='d-primary d-start' type='submit'>开始收容 <span aria-hidden='true'>→</span></button><p className='d-caption d-privacy' id='mood-privacy'>先征求你的记忆授权 · 原话不发送到云端</p>
+          <button data-d-button className='d-primary d-start' type='submit'>开始收容 <span aria-hidden='true'>→</span></button><p className='d-caption d-privacy' id='mood-privacy'>本地记忆由你决定 · 云端处理需单独开启</p>
         </form>
         <aside className='d-featured'><div><span>认识心情小住客</span><button data-d-button className='d-text-link' onClick={() => navigate(routes.records + '?view=catalog')}>查看全部 16 只 ↗</button></div><div className='d-residents'>{featuredMonsters.slice(0, 3).map(m => <button data-d-button key={m.id} onClick={() => setSelected(m)}><img src={m.image} alt='' /><span>{m.shortName}</span></button>)}</div></aside>
       </section>

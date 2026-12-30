@@ -6,6 +6,7 @@ import shelterGuide from '../../assets/monsters/shelter-guide.png'
 import { Decorations } from '../../components/Decorations'
 import { analyzeMood } from '../../services/monsterApi'
 import { saveLatestAnalysis } from '../../services/storage'
+import { isHighRiskInput } from '../../utils/safety'
 import { useDesktop } from '../../utils/useDesktop'
 import './index.less'
 
@@ -26,7 +27,12 @@ export default function LoadingPage() {
     try { return decodeURIComponent(raw) } catch { return raw }
   }, [router.params.text])
 
+  const highRisk = isHighRiskInput(inputText)
   useEffect(() => {
+    if (highRisk) {
+      void Taro.redirectTo({ url: '/pages/agent/index?safety=1' })
+      return
+    }
     let active = true
     const ticker = setInterval(() => setStageIndex((index) => Math.min(index + 1, stages.length - 1)), 760)
 
@@ -47,8 +53,9 @@ export default function LoadingPage() {
       active = false
       clearInterval(ticker)
     }
-  }, [inputText])
+  }, [highRisk, inputText])
 
+  if (highRisk) return null
   if (desktop && DesktopLoading) return <DesktopLoading status={stages[stageIndex][0]} description={stages[stageIndex][1]} />
 
   return (

@@ -1,0 +1,42 @@
+{
+  "date": "2026-09-24",
+  "type": "real UI with explicit injected removeItem failure",
+  "before": [
+    "mms:agent-active:v1",
+    "mms:agent-consent:v1",
+    "mms:agent-events:v1",
+    "mms:agent-memory:v1",
+    "mms:agent-sessions:v1",
+    "mms:agent-share-drafts:v1",
+    "mms:gallery",
+    "mms:latest-analysis"
+  ],
+  "afterCancel": [
+    "mms:agent-active:v1",
+    "mms:agent-consent:v1",
+    "mms:agent-events:v1",
+    "mms:agent-memory:v1",
+    "mms:agent-sessions:v1",
+    "mms:agent-share-drafts:v1",
+    "mms:gallery",
+    "mms:latest-analysis"
+  ],
+  "failed": {
+    "feedback": "部分本地数据未能删除，本次打开期间已停止读取这些旧数据。请重试清空；如仍失败，请在浏览器或系统设置中清除本站数据。刷新后旧数据或设置可能重新出现。",
+    "notice": "心情怪兽收容所 · 体验预览\n本地规则 · 未接入 AI\n清理未完成 · 详情",
+    "durableSummaryStillPresent": true
+  },
+  "recovered": {
+    "feedback": "本地收容记录已清空。",
+    "notice": "心情怪兽收容所 · 体验预览\n本地规则 · 未接入 AI",
+    "durableSummaryStillPresent": true,
+    "storageReadback": {
+      "rawPresent": true,
+      "type": "object",
+      "keys": [
+        "data"
+      ],
+      "summaryCount": 0
+    }
+  }
+}

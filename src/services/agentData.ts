@@ -1,5 +1,7 @@
+import { validSlots } from '../../cloudfunctions/shelterApi/understanding.js'
 import type {
   AgentAction,
+  AgentConsent,
   AgentPhase,
   AgentRecordDetail,
   AgentSession,
@@ -24,12 +26,21 @@ import type {
 } from '../types/agent'
 import type { MonsterCategory } from '../data/monsters'
 
+export const normalizeAgentConsent = (value: unknown): AgentConsent | null => {
+  if (!value || typeof value !== 'object') return null
+  const item = value as Record<string, unknown>
+  if (item.version !== 1 || typeof item.granted !== 'boolean' || typeof item.decidedAt !== 'number' || !Number.isFinite(item.decidedAt) || item.decidedAt <= 0) return null
+  return { version: 1, granted: item.granted, decidedAt: item.decidedAt }
+}
+
 export const AGENT_RETENTION_MS = 14 * 24 * 60 * 60 * 1000
 export const SHARE_DRAFT_TTL_MS = 30 * 60 * 1000
 
 const phases: AgentPhase[] = [
   'intake',
   'clarifying',
+  'listening',
+  'listened',
   'care',
   'proposal',
   'ready',
@@ -69,6 +80,7 @@ export const sanitizeMicroTask = (value: unknown): MicroTask | undefined => {
   if (!title || !firstStep || !completionCriterion) return undefined
   return {
     id: stringOr(value.id, `TASK-${numberOr(value.createdAt, 0)}`),
+    ...(typeof value.category === 'string' ? { category: value.category } : {}),
     kind: value.kind,
     title,
     rationale,
@@ -110,10 +122,14 @@ export const normalizeAgentSession = (value: unknown): AgentSession => {
     ...(isOneOf(slotsValue.energyLevel, energyLevels) ? { energyLevel: slotsValue.energyLevel } : {}),
     ...(isOneOf(slotsValue.availableMinutes, availableMinutes) ? { availableMinutes: slotsValue.availableMinutes } : {}),
   }
+  for (const key of ['progress','constraint','intent','signal','timeLimitSeconds']) {
+    if (validSlots({[key]: slotsValue[key]})) Object.assign(slots, {[key]: slotsValue[key]})
+  }
   const turns = Array.isArray(item.turns) ? item.turns.filter(isRecord).map((turn) => ({
     id: stringOr(turn.id),
     role: turn.role === 'assistant' ? 'assistant' as const : 'user' as const,
     content: stringOr(turn.content),
+    ...(['local', 'model', 'safety', 'simulated'].includes(stringOr(turn.source)) ? { source: turn.source as ConversationTurn['source'] } : {}),
     createdAt: numberOr(turn.createdAt, createdAt),
     ...(turn.kind === 'question' || turn.kind === 'status' || turn.kind === 'message' ? { kind: turn.kind } : {}),
   })) : []
@@ -130,10 +146,11 @@ export const normalizeAgentSession = (value: unknown): AgentSession => {
     slots,
     turns: turns as ConversationTurn[],
     ...(expectedSlot ? { expectedSlot } : {}),
+    ...(item.revision === true ? { revision: true, previousStep: stringOr(item.previousStep) } : {}),
     ...(typeof item.monsterSlug === 'string' ? { monsterSlug: item.monsterSlug } : {}),
     ...(task ? { task } : {}),
     ...(isRecord(item.action) ? { action: item.action as AgentAction } : {}),
-    clarificationCount: Math.max(0, Math.floor(numberOr(item.clarificationCount, 0))),
+    clarificationCount: Math.min(4, Math.max(0, Math.floor(numberOr(item.clarificationCount, 0)))),
     rescopeCount,
     feedbackCount: Math.max(0, Math.min(2, Math.floor(numberOr(item.feedbackCount, rescopeCount)))),
     taskAdjustments: normalizeTaskAdjustments(item.taskAdjustments),
@@ -155,10 +172,10 @@ export const normalizeMemorySummary = (value: unknown): MemorySummary => {
     sessionId: stringOr(item.sessionId),
     completedAt: numberOr(item.completedAt, 0),
     monsterSlug: stringOr(item.monsterSlug),
-    monsterType: isOneOf(item.monsterType, monsterTypes) ? item.monsterType : '混合类',
+    monsterType: item.monsterSlug && isOneOf(item.monsterType, monsterTypes) ? item.monsterType : '未匹配',
     goalCategory: isOneOf(item.goalCategory, goalCategories) ? item.goalCategory : 'other',
     blockerCategory: isOneOf(item.blockerCategory, blockerCategories) ? item.blockerCategory : 'other',
-    energyLevel: isOneOf(item.energyLevel, energyLevels) ? item.energyLevel : 'low',
+    energyLevel: isOneOf(item.energyLevel, energyLevels) ? item.energyLevel : 'unknown',
     actionType: isOneOf(item.actionType, taskKinds) ? item.actionType : 'action',
     plannedSeconds: Math.max(0, numberOr(item.plannedSeconds, 300)),
     outcome: isOneOf(item.outcome, outcomes) ? item.outcome : 'abandoned',
@@ -166,13 +183,14 @@ export const normalizeMemorySummary = (value: unknown): MemorySummary => {
     rescopeReasons: Array.isArray(item.rescopeReasons)
       ? item.rescopeReasons.filter((reason): reason is BlockReason => isOneOf(reason, blockReasons)).slice(0, 2)
       : [],
-    helpfulness: isOneOf(item.helpfulness, [0, 1, 2, 3] as const) ? item.helpfulness : 2,
+    ratedByUser: item.ratedByUser === true,
+    helpfulness: isOneOf(item.helpfulness, [0, 1, 2, 3] as const) ? item.helpfulness : 0,
   }
 }
 
 export const categorizeGoal = (value = '') => {
-  if (/工作|项目|交付|作品|文档/.test(value)) return 'work'
-  if (/学习|课程|考试|阅读/.test(value)) return 'learning'
+  if (/工作|项目|交付|作品|文档|报告|周报|简历|邮件|任务|面试/.test(value)) return 'work'
+  if (/学习|课程|考试|阅读|复习|学英语|看书|学日语/.test(value)) return 'learning'
   if (/休息|平静|情绪|舒服/.test(value)) return 'self_care'
   if (/沟通|关系|表达|回复/.test(value)) return 'relationship'
   return 'other'
@@ -204,13 +222,13 @@ export const shouldPersistMemorySummary = (session: AgentSession) => (
 
 export const shouldPersistCrossSessionArtifacts = (session: AgentSession) => (
   session.memoryEnabled
-  && session.phase !== 'safety_handoff'
+  && !['safety_handoff','listening','listened'].includes(session.phase)
   && session.outcome !== 'safety'
 )
 
 export const shouldPersistAgentSession = (session: AgentSession) => (
   session.memoryEnabled
-  && session.phase !== 'safety_handoff'
+  && !['safety_handoff','listening','listened'].includes(session.phase)
   && session.outcome !== 'safety'
 )
 
@@ -299,10 +317,30 @@ export const buildAgentRecordDetail = (
     outcome: summary.outcome,
     rescopeCount: summary.rescopeCount,
     rescopeReasons,
-    helpfulness: summary.helpfulness,
+    ratedByUser: summary.ratedByUser,
+    helpfulness: summary.ratedByUser ? summary.helpfulness : 0,
     ...(task ? { task } : {}),
     adjustments,
     ...(availableSession ? { detailExpiresAt: availableSession.updatedAt + retentionMs } : {}),
+  }
+}
+
+// Public content is reconstructed on read as well as write, including legacy drafts.
+const shareableTask = (task: MicroTask): MicroTask => {
+  const care = task.kind === 'care'
+  const categories: Record<string,string> = {
+    kitchen:'整理一件餐具',room:'整理一件物品',check:'核对一处信息',review:'检查一个细节',
+    submit:'做一次准备',email:'核对一次草稿',resume:'梳理一段经历',report:'整理一条进展',
+    learning:'学习一个知识点',tutorial:'学习一个知识点',language:'练习一句话',read:'读一小段',
+    sport:'为运动做准备',interview:'准备一句介绍',plan:'想好一个小动作',portable:'想好一个小动作',
+  }
+  const category = task.category && Object.prototype.hasOwnProperty.call(categories,task.category) ? task.category : 'general'
+  return {
+    id:'shared', kind:task.kind, durationSeconds:task.durationSeconds, category,
+    title:care ? '留点时间给自己' : '先推进一小步',
+    rationale:'今天做到这里就好。',
+    firstStep:care ? '停下来照顾自己' : categories[category] || '完成一件小事',
+    completionCriterion:care ? '给自己留了一点空间。' : '往前走了一小步。',
   }
 }
 
@@ -322,7 +360,7 @@ export const buildShareDraft = (
     monsterSlug: session.monsterSlug,
     outcome: session.outcome,
     completedAt: session.completedAt,
-    task,
+    task: shareableTask(task),
   }
 }
 
@@ -342,7 +380,7 @@ export const normalizeShareDraft = (value: unknown): ShareDraft | null => {
     monsterSlug: value.monsterSlug,
     outcome: value.outcome,
     completedAt: numberOr(value.completedAt, 0),
-    task,
+    task: shareableTask(task),
   }
 }
 

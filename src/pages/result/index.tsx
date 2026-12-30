@@ -31,7 +31,10 @@ export default function ResultPage() {
   }, [result.safety])
 
   const addMonster = (completed = false) => {
-    addToGallery(result, completed)
+    if (!addToGallery(result, completed)) {
+      Taro.showToast({ title: '未保存到图鉴，请检查本地记忆设置或存储空间', icon: 'none' })
+      return
+    }
     setAdded(true)
     Taro.showToast({ title: completed ? '驯化任务完成，怪兽稳定了' : '已存入怪兽图鉴', icon: 'none' })
   }

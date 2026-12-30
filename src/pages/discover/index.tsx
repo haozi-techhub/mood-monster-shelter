@@ -6,7 +6,7 @@ import shelterGuide from '../../assets/monsters/shelter-guide.png'
 import { Decorations } from '../../components/Decorations'
 import { PageHeader } from '../../components/PageHeader'
 import { TabPageLayout } from '../../components/TabPageLayout'
-import { findMonsterBySlug } from '../../data/monsters'
+import { recordIdentity, findMonsterBySlug } from '../../data/monsters'
 import { getMemorySummaries, getWeeklyAgentStats } from '../../services/agentStorage'
 import type { MemorySummary, WeeklyAgentStats } from '../../types/agent'
 import './index.less'
@@ -31,7 +31,8 @@ export default function DiscoverPage() {
   })
   const completed = summaries.filter((item) => item.outcome === 'completed' || item.outcome === 'care_only')
   const unlocked = completed.length >= 3
-  const dominant = weeklyStats.dominantMonster ? findMonsterBySlug(weeklyStats.dominantMonster) : null
+  const neutral = { ...recordIdentity(), excuseCrush:'这些行动没有匹配到特定的怪兽，也会记下你走过的每一小步。' }
+  const dominant = weeklyStats.dominantMonster ? findMonsterBySlug(weeklyStats.dominantMonster) : neutral
   const weeklyHasRecords = weeklyStats.summaries.length > 0
   const weeklyPreferredLabel = weeklyStats.preferredSeconds ? actionLabel(weeklyStats.preferredSeconds) : '暂无'
   const weekRangeLabel = useMemo(() => {
@@ -64,7 +65,7 @@ export default function DiscoverPage() {
         </View>
       ) : (
         <>
-          {!weeklyHasRecords || !dominant ? (
+          {!weeklyHasRecords ? (
             <View className='discover-week-empty glass-card'>
               <Image className='discover-week-empty__image' src={shelterGuide} mode='aspectFit' />
               <Text className='discover-insight__eyebrow'>THIS WEEK · {weekRangeLabel}</Text>
@@ -85,7 +86,7 @@ export default function DiscoverPage() {
 
               <View className='discover-metrics'>
                 <View className='glass-card'><Text>{weeklyStats.sessions}</Text><Text>本周会话</Text></View>
-                <View className='glass-card'><Text>{weeklyStats.completionRate}%</Text><Text>有效完成</Text></View>
+                <View className='glass-card'><Text>{weeklyStats.completionRate}%</Text><Text>完成率</Text></View>
                 <View className='glass-card'><Text>{weeklyPreferredLabel}</Text><Text>最合拍节奏</Text></View>
               </View>
 
@@ -102,7 +103,7 @@ export default function DiscoverPage() {
               <View className='discover-recent glass-card'>
                 <Text className='discover-recent__title'>本周的行动痕迹</Text>
                 {weeklyStats.summaries.slice(0, 4).map((item) => {
-                  const itemMonster = findMonsterBySlug(item.monsterSlug)
+                  const itemMonster = recordIdentity(item.monsterSlug)
                   return (
                     <Button
                       key={item.sessionId}

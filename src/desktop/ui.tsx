@@ -62,7 +62,7 @@ export function Frame({ active, children, ephemeral = false }: { active: keyof t
       <button data-d-button className='d-text-link d-about' onClick={() => setAbout(true)}>关于收容所 ↗</button>
     </header>
     <main className='d-main' id='desktop-main'>{children}</main>
-    {about && <Dialog title='一处可以慢一点的地方' onClose={() => setAbout(false)}><p>表达此刻的状态，让收容员陪你把行动缩成做得到的一小步。</p><div className='d-callout'>当前为本地规则体验，未接入真实 AI，也未部署到公网。不会向模型发送你的输入。</div><p>这是一款轻量自我观察与行动工具，不提供医疗或心理诊断。</p></Dialog>}
+    {about && <Dialog title='一处可以慢一点的地方' onClose={() => setAbout(false)}><p>表达此刻的状态，让收容员陪你把行动缩成做得到的一小步。</p><div className='d-callout'>默认使用本地规则。你在“我的”单独同意并激活云端后，本轮输入和必要状态会交给所配置的模型处理；回应来源会明确标注。</div><p>这是一款轻量自我观察与行动工具，不提供医疗或心理诊断。</p></Dialog>}
     {leaving && <Dialog title='离开这次收容？' onClose={() => setLeaving('')}><p>你选择了仅完成这一次。离开后，这段对话和未完成的计时不会保留。</p><div className='d-actions'><button data-d-button className='d-secondary' onClick={() => setLeaving('')}>继续当前收容</button><button data-d-button className='d-primary' onClick={() => navigate(leaving)}>确认离开</button></div></Dialog>}
   </div>
 }

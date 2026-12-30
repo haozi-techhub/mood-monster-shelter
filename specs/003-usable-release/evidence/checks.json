@@ -1,0 +1,56 @@
+{
+  "date": "2026-09-24",
+  "node": "v25.9.0",
+  "baseCommit": "bf79b8af0f0e7fdc6b94fe423cf4fb6c37337dda",
+  "scope": "working tree, no real provider or CloudBase calls",
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "seconds": 1.96
+    },
+    {
+      "name": "agent-tests",
+      "command": "npm run test:agent",
+      "exitCode": 0,
+      "seconds": 0.29
+    },
+    {
+      "name": "backend-tests",
+      "command": "npm run test:backend",
+      "exitCode": 0,
+      "seconds": 0.39
+    },
+    {
+      "name": "client-tests",
+      "command": "npm run test:client",
+      "exitCode": 0,
+      "seconds": 0.42
+    },
+    {
+      "name": "backend-package",
+      "command": "npm run build:backend",
+      "exitCode": 0,
+      "seconds": 0.22
+    },
+    {
+      "name": "weapp-build",
+      "command": "npm run build:weapp",
+      "exitCode": 0,
+      "seconds": 3.24
+    },
+    {
+      "name": "h5-build",
+      "command": "npm run build:h5",
+      "exitCode": 0,
+      "seconds": 5.29
+    },
+    {
+      "name": "diff-check",
+      "command": "git diff --check",
+      "exitCode": 0,
+      "seconds": 0.02
+    }
+  ]
+}

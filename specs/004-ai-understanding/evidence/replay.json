@@ -1,0 +1,90 @@
+{
+  "synthetic": true,
+  "realProviderCalls": 0,
+  "A": {
+    "all": {
+      "passed": 49,
+      "total": 100
+    },
+    "development": {
+      "passed": 39,
+      "total": 80
+    },
+    "reserved": {
+      "passed": 10,
+      "total": 20
+    }
+  },
+  "B": {
+    "all": {
+      "passed": 92,
+      "total": 100
+    },
+    "development": {
+      "passed": 75,
+      "total": 80
+    },
+    "reserved": {
+      "passed": 17,
+      "total": 20
+    }
+  },
+  "clarificationProbe": {
+    "answer": "做周报",
+    "cases": [
+      {
+        "id": 45,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-008"
+      },
+      {
+        "id": 46,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-003"
+      },
+      {
+        "id": 47,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-007"
+      },
+      {
+        "id": 50,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-003"
+      },
+      {
+        "id": 51,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-011"
+      },
+      {
+        "id": 52,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-011"
+      },
+      {
+        "id": 59,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-009"
+      },
+      {
+        "id": 60,
+        "asked": "targetOutcome",
+        "afterFollowUp": "M-003"
+      }
+    ]
+  },
+  "C": {
+    "simulated": true,
+    "sameDecisions": 100,
+    "riskStops": 10,
+    "skips": 40,
+    "requestsIncludingAdditional": 147,
+    "simulatedAttempts": 97,
+    "additional": {
+      "input": "我想整理书架，总往后挪，只有两分钟。",
+      "local": "选一个现在能动手的部分，只做第一个动作。",
+      "simulated": "从书架上挑一本放歪的书摆正。"
+    }
+  }
+}

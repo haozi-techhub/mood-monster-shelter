@@ -1,0 +1,16 @@
+{
+  "date": "2026-09-24",
+  "type": "UI flow with injected Storage.setItem quota failure; no fabricated task state",
+  "cleaned": {
+    "rawPresent": true,
+    "type": "object",
+    "keys": [
+      "data"
+    ],
+    "summaryCount": 0
+  },
+  "timer": "01:59",
+  "completion": "行动已完成\n\n留下一个与“写学习笔记”有关、能够看见的结果。\n\n本次行动已完成，但记录暂未可靠保存；刷新后可能丢失。\n\n生成出院证明 ↗\n再收容一只\n回到收容室",
+  "share": "APPROVED\n怪兽出院证明\n怕丢脸鸵鸟怪\n\n出院原因\n完成微行动「先推进：写学习笔记」\n\n行动时长\n2 分钟\n\n第一小步\n把草稿发给一个可信任的人，只问一个具体问题。\n\n完成标准\n留下一个与“写学习笔记”有关、能够看见的结果。\n\n检查完整卡片文字 ↗\n心情怪兽收容所 · 每一小步，都算数",
+  "notice": "心情怪兽收容所 · 体验预览\n本地规则 · 未接入 AI\n存储异常 · 详情"
+}

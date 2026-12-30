@@ -1,4 +1,4 @@
-import Taro from '@tarojs/taro'
+import { localStore } from './localStorage'
 
 import type { AgentEventName } from '../types/agent'
 
@@ -17,17 +17,15 @@ export const trackAgentEvent = (
 ) => {
   const safeProperties = Object.fromEntries(Object.entries(properties).filter(([key]) => !BLOCKED_KEYS.test(key)))
   try {
-    const events = Taro.getStorageSync<AgentEvent[]>(EVENT_KEY) || []
-    Taro.setStorageSync(EVENT_KEY, [...events, { name, at: Date.now(), properties: safeProperties }].slice(-200))
+    const events = localStore.read<AgentEvent[]>(EVENT_KEY, [])
+    localStore.write(EVENT_KEY, [...events, { name, at: Date.now(), properties: safeProperties }].slice(-200))
   } catch {
     // Analytics must never interrupt the Agent experience.
   }
 }
 
 export const getAgentEvents = (): AgentEvent[] => {
-  try { return Taro.getStorageSync<AgentEvent[]>(EVENT_KEY) || [] } catch { return [] }
+  try { return localStore.read<AgentEvent[]>(EVENT_KEY, []) } catch { return [] }
 }
 
-export const clearAgentEvents = () => {
-  try { Taro.removeStorageSync(EVENT_KEY) } catch { /* clearing metrics must not interrupt the UI */ }
-}
+export const clearAgentEvents = (): boolean => localStore.remove(EVENT_KEY)

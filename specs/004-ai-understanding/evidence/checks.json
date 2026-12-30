@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-27T19:08:43.792Z",
+  "node": "v25.9.0",
+  "platform": "darwin",
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "command": "npm run test:agent",
+      "exit": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:backend",
+      "exit": 0,
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:client",
+      "exit": 0,
+      "tests": 47,
+      "pass": 47,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:understanding",
+      "exit": 0
+    },
+    {
+      "command": "npm run build:backend",
+      "exit": 0
+    },
+    {
+      "command": "npm run build:weapp",
+      "exit": 0,
+      "result": "Compiled successfully in 3.84s",
+      "warnings": []
+    },
+    {
+      "command": "npm run build:h5",
+      "exit": 0,
+      "result": "Compiled successfully in 6.72s",
+      "warnings": [
+        "js/app.js (294 KiB)",
+        "chunk/657.js (248 KiB)",
+        "app (464 KiB)",
+        "WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).",
+        "WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance."
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  ],
+  "defaultWebBuild": true,
+  "bundles": {
+    "weapp": {
+      "files": 79,
+      "bytes": 1920924,
+      "jsFiles": 15,
+      "serverOrStubMarkers": []
+    },
+    "h5": {
+      "files": 62,
+      "bytes": 2978819,
+      "jsFiles": 12,
+      "serverOrStubMarkers": []
+    },
+    "cloudfunctions": {
+      "files": 21,
+      "bytes": 119443,
+      "unexpectedFiles": []
+    }
+  }
+}

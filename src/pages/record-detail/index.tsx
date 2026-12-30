@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Decorations } from '../../components/Decorations'
 import { PageHeader } from '../../components/PageHeader'
 import { TabPageLayout } from '../../components/TabPageLayout'
-import { findMonsterBySlug } from '../../data/monsters'
+import { recordIdentity } from '../../data/monsters'
 import { getAgentRecordDetail } from '../../services/agentStorage'
 import type { AgentRecordDetail, BlockReason, TaskAdjustment } from '../../types/agent'
 import './index.less'
@@ -31,6 +31,7 @@ const blockerLabels: Record<string, string> = {
 }
 
 const energyLabels = {
+  unknown: '未说明',
   low: '低电量',
   medium: '中电量',
   high: '高电量',
@@ -52,7 +53,7 @@ const reasonLabels: Record<BlockReason | 'requested_alternative', string> = {
   requested_alternative: '主动换了一个入口',
 }
 
-const helpfulnessLabels = ['未记录', '不太合拍', '有一点帮助', '很有帮助'] as const
+const helpfulnessLabels = ['未评价', '不太合拍', '有一点帮助', '很有帮助'] as const
 
 const formatDateTime = (timestamp: number) => {
   const date = new Date(timestamp)
@@ -98,7 +99,7 @@ export default function RecordDetailPage() {
     )
   }
 
-  const monster = findMonsterBySlug(detail.monsterSlug)
+  const monster = recordIdentity(detail.monsterSlug)
   const detailAvailable = detail.availability === 'available'
 
   return (
@@ -140,7 +141,7 @@ export default function RecordDetailPage() {
           <View><Text>当时电量</Text><Text>{energyLabels[detail.energyLevel]}</Text></View>
           <View><Text>行动路径</Text><Text>{detail.actionType === 'care' ? '照顾动作' : '微行动'}</Text></View>
           <View><Text>计划时长</Text><Text>{formatDuration(detail.plannedSeconds)}</Text></View>
-          <View><Text>有效程度</Text><Text>{helpfulnessLabels[detail.helpfulness]}</Text></View>
+          <View><Text>主动评价</Text><Text>{helpfulnessLabels[detail.helpfulness]}</Text></View>
         </View>
         <View className='record-detail-rescope-summary'>
           <Text>任务调整</Text>

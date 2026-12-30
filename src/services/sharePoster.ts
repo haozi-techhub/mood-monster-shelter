@@ -3,6 +3,14 @@ import type { ShareDraft } from '../types/agent'
 
 export type ShareTemplate = 'daily' | 'death' | 'discharge'
 
+// Both canvases use a 650-wide design with a 270-square illustration area.
+export const posterImageRect = (width: number, height: number, top: number) => {
+  const scale = 270 / Math.max(width, height)
+  const w = width * scale
+  const h = height * scale
+  return { x: (650 - w) / 2, y: top + (270 - h) / 2, width: w, height: h }
+}
+
 export interface SharePosterLine {
   label: string
   value: string

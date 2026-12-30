@@ -1,0 +1,18 @@
+{
+  "before": {
+    "width": 320,
+    "bodyScroll": 0,
+    "navigationBottom": 568,
+    "navigationTop": 514.5,
+    "ctaBottom": 577.0546875,
+    "headerTop": 84
+  },
+  "after": {
+    "width": 320,
+    "bodyScroll": 0,
+    "navigationBottom": 568,
+    "navigationTop": 514.5,
+    "ctaBottom": 352.0546875,
+    "headerTop": -141
+  }
+}

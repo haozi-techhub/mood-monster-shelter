@@ -1,0 +1,161 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "documentWidth": 320,
+    "children": [
+      {
+        "text": "本地规则 · 未接入 AI",
+        "x": 12,
+        "y": 10.5,
+        "right": 103.5234375,
+        "bottom": 24.5
+      },
+      {
+        "text": "存储异常 · 详情",
+        "x": 207.6875,
+        "y": 2.5,
+        "right": 308,
+        "bottom": 32.5
+      }
+    ],
+    "withinNotice": true,
+    "detailPresent": true
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "documentWidth": 360,
+    "children": [
+      {
+        "text": "本地规则 · 未接入 AI",
+        "x": 12,
+        "y": 10.5,
+        "right": 103.5234375,
+        "bottom": 24.5
+      },
+      {
+        "text": "存储异常 · 详情",
+        "x": 247.6875,
+        "y": 2.5,
+        "right": 348,
+        "bottom": 32.5
+      }
+    ],
+    "withinNotice": true,
+    "detailPresent": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 390,
+    "children": [
+      {
+        "text": "本地规则 · 未接入 AI",
+        "x": 12,
+        "y": 10.5,
+        "right": 103.5234375,
+        "bottom": 24.5
+      },
+      {
+        "text": "存储异常 · 详情",
+        "x": 277.6875,
+        "y": 2.5,
+        "right": 378,
+        "bottom": 32.5
+      }
+    ],
+    "withinNotice": true,
+    "detailPresent": true
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "documentWidth": 1024,
+    "children": [
+      {
+        "text": "心情怪兽收容所 · 体验预览",
+        "x": 28,
+        "y": 9.6015625,
+        "right": 184.3125,
+        "bottom": 26.3984375
+      },
+      {
+        "text": "本地规则 · 未接入 AI",
+        "x": 485.5078125,
+        "y": 9.6015625,
+        "right": 594.4921875,
+        "bottom": 26.3984375
+      },
+      {
+        "text": "存储异常 · 详情",
+        "x": 895.6875,
+        "y": 3,
+        "right": 996,
+        "bottom": 33
+      }
+    ],
+    "withinNotice": true,
+    "detailPresent": true
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "documentWidth": 1280,
+    "children": [
+      {
+        "text": "心情怪兽收容所 · 体验预览",
+        "x": 28,
+        "y": 9.6015625,
+        "right": 184.3125,
+        "bottom": 26.3984375
+      },
+      {
+        "text": "本地规则 · 未接入 AI",
+        "x": 613.5078125,
+        "y": 9.6015625,
+        "right": 722.4921875,
+        "bottom": 26.3984375
+      },
+      {
+        "text": "存储异常 · 详情",
+        "x": 1151.6875,
+        "y": 3,
+        "right": 1252,
+        "bottom": 33
+      }
+    ],
+    "withinNotice": true,
+    "detailPresent": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "documentWidth": 1440,
+    "children": [
+      {
+        "text": "心情怪兽收容所 · 体验预览",
+        "x": 28,
+        "y": 9.6015625,
+        "right": 184.3125,
+        "bottom": 26.3984375
+      },
+      {
+        "text": "本地规则 · 未接入 AI",
+        "x": 693.5078125,
+        "y": 9.6015625,
+        "right": 802.4921875,
+        "bottom": 26.3984375
+      },
+      {
+        "text": "存储异常 · 详情",
+        "x": 1311.6875,
+        "y": 3,
+        "right": 1412,
+        "bottom": 33
+      }
+    ],
+    "withinNotice": true,
+    "detailPresent": true
+  }
+]
