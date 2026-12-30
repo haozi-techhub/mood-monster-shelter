@@ -220,7 +220,7 @@ export default function SharePage() {
       <View className='share-actions'>
         <Button className='primary-button' onClick={savePoster}>保存图片</Button>
         {isWebPreview
-          ? <Button className='secondary-button' onClick={() => Taro.showModal({ title: '把小怪兽带给朋友', content: '先保存图片，再把图片发给朋友。当前是本机预览，网页链接暂时不能供其他设备直接使用。', showCancel: false })}>如何分享</Button>
+          ? <Button className='secondary-button' onClick={() => Taro.showModal({ title: '把小怪兽带给朋友', content: '邀请朋友体验，可以发公开首页链接。卡片只保存在当前浏览器里，想分享这张卡片，请先保存图片再发送。', showCancel: false })}>如何分享</Button>
           : <Button className='secondary-button' openType='share'>分享给朋友</Button>}
       </View>
 
